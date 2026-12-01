@@ -205,7 +205,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 
 /* ---------- Alphabet ---------- */
 main.wrap:has(.tiles) { max-width: 960px; }
-.tiles { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 0; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+.tiles { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 0; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .tile { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0; display: flex; flex-direction: column; }
 .tile-play, .tile-kw {
