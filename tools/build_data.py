@@ -319,7 +319,8 @@ def build(entries, speakers, alphabet_rows, report, out):
 
     if AUDIO_DIR.is_dir():
         for f in sorted(AUDIO_DIR.iterdir()):
-            if f.is_file() and f.suffix.lower() in AUDIO_EXT and f.name not in used_audio:
+            alpha_audio = {r.get(c) for r in alphabet_rows for c in ("audio", "audio_wort")}  # gehören zum Alphabet
+            if f.is_file() and f.suffix.lower() in AUDIO_EXT and f.name not in used_audio and f.name not in alpha_audio:
                 report.info(f"data/audio/{f.name}", "Datei wird von keinem Eintrag benutzt")
 
     ids = {e["id"] for e in entries}
@@ -337,12 +338,18 @@ def build(entries, speakers, alphabet_rows, report, out):
                 tile["ex"] = ex
                 if by_id[ex]["_audio"]:
                     tile["au"] = by_id[ex]["_audio"]
-        if r.get("audio"):
-            if (AUDIO_DIR / r["audio"]).is_file():
-                tile["au"] = r["audio"]
-                used_audio.add(r["audio"])
-            else:
-                report.warn(f"alphabet.csv ({l})", f"Audio data/audio/{r['audio']} fehlt")
+        # Laut des Buchstabens und Schlüsselwort (Ausschnitte aus dem Alphabet-Video, siehe Quellen)
+        for col, dst in (("audio", "au"), ("audio_wort", "auk")):
+            if r.get(col):
+                if (AUDIO_DIR / r[col]).is_file():
+                    tile[dst] = r[col]
+                    if r[col] not in used_audio:
+                        used_audio.add(r[col])
+                        audio_bytes += (AUDIO_DIR / r[col]).stat().st_size
+                else:
+                    report.warn(f"alphabet.csv ({l})", f"Audio data/audio/{r[col]} fehlt")
+        if r.get("wort_video"):
+            tile["kw"] = r["wort_video"]
         for k, dst in (("aussprache_fr", "pfr"), ("aussprache_de", "pde")):
             if r.get(k):
                 tile[dst] = r[k]

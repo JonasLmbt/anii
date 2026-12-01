@@ -332,3 +332,5 @@ main.wrap:has(.tiles) { max-width: 960px; }
 .gtable th, .gtable td { text-align: left; padding: .4rem 1.2rem .4rem 0; border-bottom: 1px solid var(--line); }
 .gtable th { font-size: .8rem; color: var(--muted); font-weight: 400; }
 .gtable td[lang="blo"] { font-weight: 700; }
+.tile-kw { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: .3rem; font-size: .88rem; color: var(--muted); }
+.tile-kw .speak.sm { width: 28px; height: 28px; }

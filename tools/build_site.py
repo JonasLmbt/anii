@@ -262,7 +262,12 @@ class Builder:
                 au = ""
             note = t.get("p" + lang)
             note_html = f'<p class="tile-note">{esc(note)}</p>' if note else ""
-            tiles.append(f'<li class="tile" id="l-{esc(anii.slug(t["l"]) or t["l"])}"><div class="tile-head"><span class="tile-letter" lang="blo">{esc(t["u"])}<span class="lc">{esc(t["l"])}</span></span>{au}</div>{ex_html}{note_html}</li>')
+            kw_html = ""
+            if t.get("kw"):  # Schlüsselwort aus dem Alphabet-Video
+                kw_btn = (f'<button class="speak sm" type="button" data-audio="/audio/{esc(t["auk"])}" '
+                          f'aria-label="{esc(ui["play"])} {esc(t["kw"])}">{icon("volume-2")}</button>') if t.get("auk") else ""
+                kw_html = f'<p class="tile-kw"><span lang="blo">{esc(t["kw"])}</span>{kw_btn}</p>'
+            tiles.append(f'<li class="tile" id="l-{esc(anii.slug(t["l"]) or t["l"])}"><div class="tile-head"><span class="tile-letter" lang="blo">{esc(t["u"])}<span class="lc">{esc(t["l"])}</span></span>{au}</div>{ex_html}{kw_html}{note_html}</li>')
         return self.content(lang, "alphabet").replace("{{tiles}}", '<ul class="tiles">' + "".join(tiles) + "</ul>")
 
     def root_page(self):
