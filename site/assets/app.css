@@ -339,4 +339,4 @@ main.wrap:has(.tiles) { max-width: 960px; }
 .gtable td[lang="blo"] { font-weight: 700; }
 .tile-kw { padding: .2rem .85rem .75rem; display: flex; align-items: center; gap: .35rem; font-size: .88rem; color: var(--muted); }
 .tile-kw .icon { width: .95em; height: .95em; opacity: .55; flex: none; }
-.tile-kw span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile-kw span { overflow-wrap: anywhere; }
