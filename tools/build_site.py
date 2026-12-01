@@ -256,18 +256,23 @@ class Builder:
                 ex_html = f'<a class="tile-ex" href="{url(lang, "dict")}#{ex["id"]}"><b>{esc(ex["a"])}</b> <small>{esc(tr)}</small></a>'
             else:
                 ex_html = ""
+            # Der große Buchstabe selbst ist der Knopf für den Laut; das Schlüsselwort darunter ebenso.
+            letter = f'<span class="tile-letter" lang="blo">{esc(t["u"])}<span class="lc">{esc(t["l"])}</span></span>'
             if t.get("au"):
-                au = f'<button class="speak" type="button" data-audio="/audio/{esc(t["au"])}" aria-label="{esc(ui["play"])} {esc(t["l"])}">{icon("volume-2")}</button>'
+                head = (f'<button class="tile-play" type="button" data-audio="/audio/{esc(t["au"])}" '
+                        f'aria-label="{esc(ui["play"])} {esc(t["l"])}">{letter}</button>')
             else:
-                au = ""
+                head = f'<div class="tile-play">{letter}</div>'
             note = t.get("p" + lang)
             note_html = f'<p class="tile-note">{esc(note)}</p>' if note else ""
             kw_html = ""
             if t.get("kw"):  # Schlüsselwort aus dem Alphabet-Video
-                kw_btn = (f'<button class="speak sm" type="button" data-audio="/audio/{esc(t["auk"])}" '
-                          f'aria-label="{esc(ui["play"])} {esc(t["kw"])}">{icon("volume-2")}</button>') if t.get("auk") else ""
-                kw_html = f'<p class="tile-kw"><span lang="blo">{esc(t["kw"])}</span>{kw_btn}</p>'
-            tiles.append(f'<li class="tile" id="l-{esc(anii.slug(t["l"]) or t["l"])}"><div class="tile-head"><span class="tile-letter" lang="blo">{esc(t["u"])}<span class="lc">{esc(t["l"])}</span></span>{au}</div>{ex_html}{kw_html}{note_html}</li>')
+                if t.get("auk"):
+                    kw_html = (f'<button class="tile-kw" type="button" data-audio="/audio/{esc(t["auk"])}" '
+                               f'aria-label="{esc(ui["play"])} {esc(t["kw"])}"><span lang="blo">{esc(t["kw"])}</span>{icon("volume-2")}</button>')
+                else:
+                    kw_html = f'<p class="tile-kw"><span lang="blo">{esc(t["kw"])}</span></p>'
+            tiles.append(f'<li class="tile" id="l-{esc(anii.slug(t["l"]) or t["l"])}">{head}{ex_html}{kw_html}{note_html}</li>')
         return self.content(lang, "alphabet").replace("{{tiles}}", '<ul class="tiles">' + "".join(tiles) + "</ul>")
 
     def root_page(self):
