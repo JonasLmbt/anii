@@ -250,13 +250,7 @@ class Builder:
         ui = self.ui[lang]
         tiles = []
         for t in self.data["alphabet"]:
-            ex = self.by_id.get(t.get("ex", ""))
-            if ex:
-                tr = ex.get(lang) or ex.get("fr") or ex.get("de") or ""
-                ex_html = f'<a class="tile-ex" href="{url(lang, "dict")}#{ex["id"]}"><b>{esc(ex["a"])}</b> <small>{esc(tr)}</small></a>'
-            else:
-                ex_html = ""
-            # Der große Buchstabe selbst ist der Knopf für den Laut; das Schlüsselwort darunter ebenso.
+            # Die ganze Kachel ist der Knopf für den Laut.
             letter = f'<span class="tile-letter" lang="blo">{esc(t["u"])}<span class="lc">{esc(t["l"])}</span></span>'
             if t.get("au"):
                 head = (f'<button class="tile-play" type="button" data-audio="/audio/{esc(t["au"])}" '
@@ -265,14 +259,7 @@ class Builder:
                 head = f'<div class="tile-play">{letter}</div>'
             note = t.get("p" + lang)
             note_html = f'<p class="tile-note">{esc(note)}</p>' if note else ""
-            kw_html = ""
-            if t.get("kw"):  # Schlüsselwort aus dem Alphabet-Video
-                if t.get("auk"):
-                    kw_html = (f'<button class="tile-kw" type="button" data-audio="/audio/{esc(t["auk"])}" '
-                               f'aria-label="{esc(ui["play"])} {esc(t["kw"])}"><span lang="blo">{esc(t["kw"])}</span>{icon("volume-2")}</button>')
-                else:
-                    kw_html = f'<p class="tile-kw"><span lang="blo">{esc(t["kw"])}</span></p>'
-            tiles.append(f'<li class="tile" id="l-{esc(anii.slug(t["l"]) or t["l"])}">{head}{ex_html}{kw_html}{note_html}</li>')
+            tiles.append(f'<li class="tile" id="l-{esc(anii.slug(t["l"]) or t["l"])}">{head}{note_html}</li>')
         return self.content(lang, "alphabet").replace("{{tiles}}", '<ul class="tiles">' + "".join(tiles) + "</ul>")
 
     def root_page(self):
