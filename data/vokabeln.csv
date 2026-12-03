@@ -132,7 +132,7 @@ w0152;ubuwa;die Schlange;le serpent;8 · Les animaux;;;Balanka;Karim;2026-11-05;
 w0153;alaama;der Skorpion;le scorpion;8 · Les animaux;;;Balanka;Karim;2026-11-05;;;ja;;;;
 w0071;yaara;(kleiner) täglicher Markt;(petit) marché quotidien;9 · Au marché;;;Balanka;Karim;2026-10-14;w0071.webm;;ja;;;;
 w0072;gʊya;(großer) Wochenmarkt;(grand) marché hebdomadaire;9 · Au marché;;;Balanka;"Karim; Ibrahim Malokia";2026-10-14;w0072.webm;;ja;;;;
-w0073;ijaŋi;der Chili (Piment);le piment;9 · Au marché;;;Balanka;Karim;2026-10-14;w0073.webm;;ja;;;;
+w0073;ɩjaŋɩ;der Chili (Piment);le piment;9 · Au marché;;;Balanka;Karim;2026-10-14;w0073.webm;;ja;;;;
 w0074;ikunu;die Okra;le gombo;9 · Au marché;;;Balanka;Karim;2026-10-14;w0074.webm;;ja;;;;
 w0075;tǝmatǝ;die Tomate;la tomate;9 · Au marché;;;Balanka;Karim;2026-10-14;w0075.webm;;ja;;;;
 w0076;jeele;die Zwiebel;l'oignon;9 · Au marché;;;Balanka;Karim;2026-10-14;w0076.webm;;ja;;;;
@@ -259,9 +259,9 @@ w0258;ampala usooro;der kleine Bruder;le petit frère;17 · La famille;;;Balanka
 w0259;ampala usɩmbura;die kleine Schwester;la petite sœur;17 · La famille;;;Balanka;Karim;2026-11-25;;;ja;;;;
 w0260;atɔɔri;der Große;le grand;11 · Divers;;;Balanka;Karim;2026-11-25;;;ja;;;;
 w0261;ajala;der Kleine;le petit;11 · Divers;;;Balanka;Karim;2026-11-25;;;ja;;;;
-w0262;takaŋamama;helfen;aider;14 · Verbes et petites phrases;;;Balanka;Karim;2026-11-25;;;ja;;;;verbe
+w0262;takaŋamama;helfen;aider;14 · Verbes et petites phrases;;;Balanka;Karim;2026-11-25;;;ja;;;;
 w0263;sere;lesen;lire;14 · Verbes et petites phrases;;;Balanka;Karim;2026-12-02;;;ja;;;;verbe
-w0264;kɔsa;nicht da sein / fehlen;ne pas être là / être absent;14 · Verbes et petites phrases;;;Balanka;Karim;2026-12-02;;;ja;;;;
+w0264;kɔsa;"nicht da sein / fehlen; ohne";"ne pas être là / être absent ; sans";14 · Verbes et petites phrases;;a kɔsa – il n'est pas là;Balanka;Karim;2026-12-02;;;ja;Placé après un mot, il s'emploie aussi pour dire « sans » : « ɩjaŋɩ kɔsa » (sans piment).;;;
 w0265;muna;schreiben;écrire;14 · Verbes et petites phrases;;;Balanka;Karim;2026-12-02;;;ja;;;;verbe
 w0266;unatɩ;der Weg;le chemin;18 · La nature et les chemins;;;Balanka;Karim;2026-12-02;;;ja;;;;
 w0267;ʊpǝlǝ;die Straße;la route;18 · La nature et les chemins;;;Balanka;Karim;2026-12-02;;;ja;;;;
@@ -273,13 +273,12 @@ w0272;guyi gujala;der kleine Baum / die Pflanze;le petit arbre / la plante;18 ·
 w0273;aloki;die Süßkartoffel;la patate douce;13 · Manger et boire;;;Balanka;Karim;2026-12-02;;;ja;;;;
 w0274;koliko;Koliko (frittierte Yams-Pommes);le koliko (frites d'igname);13 · Manger et boire;;;Balanka;Karim;2026-12-02;;;ja;Spécialité du Togo. Le mot s'emploie aussi dans le sud du pays.;;;
 w0275;ɩjaŋɩ kɔsa;ohne Chili (Piment);sans piment;13 · Manger et boire;;;Balanka;Karim;2026-12-02;;;ja;Littéralement : « le piment n'est pas là ».;;;
-w0276;kɔsa;ohne;sans;11 · Divers;;;Balanka;Karim;2026-12-02;;;ja;Se place après le mot.;;;
 w0277;kaye;das Heft;le cahier;16 · L'école;;;Balanka;Karim;2026-12-02;;;ja;;;;
 w0278;tabuloo;die Tafel;le tableau;16 · L'école;;;Balanka;Karim;2026-12-02;;;ja;;;;
 w0279;biiki;der Stift;le stylo;16 · L'école;;;Balanka;Karim;2026-12-02;;;ja;;;;
 w0280;ɖirɛɛtɛr;der Direktor;le directeur;16 · L'école;;;Balanka;Karim;2026-12-02;;;ja;;;;
 w0281;mun;in / drinnen;dans / dedans;11 · Divers;;;Balanka;Karim;2026-12-02;;;ja;;;;
-w0282;mafili ?;wann?;quand ?;2 · Questions et phrases utiles;;mafili u tee awaraka ? – Quand est-ce que tu vas au champ ?;Balanka;Karim;2026-12-02;;;ja;;;;
+w0282;mafili ?;wann?;quand ?;2 · Questions et phrases utiles;;mafili ʊ tee awaraka ? – Quand est-ce que tu vas au champ ?;Balanka;Karim;2026-12-02;;;ja;;;;
 w0283;an kaa tee ?;wer wird gehen?;qui va aller ?;2 · Questions et phrases utiles;;;Balanka;Karim;2026-12-02;;;ja;;;;
 w0284;an kaa pi ?;wer wird kommen?;qui va venir ?;2 · Questions et phrases utiles;;;Balanka;Karim;2026-12-02;;;ja;;;;
-w0285;an kaa kangama ma ?;wer kann mir helfen?;qui peut m'aider ?;2 · Questions et phrases utiles;;;Balanka;Karim;2026-12-02;;;ja;;;;
+w0285;an kaa kaŋama ma ?;wer kann mir helfen?;qui peut m'aider ?;2 · Questions et phrases utiles;;;Balanka;Karim;2026-12-02;;;ja;;;;
