@@ -19,7 +19,7 @@ w0016;Buruku naŋǝrǝtu;Gute Nacht;Bonne nuit;1 · Salutations;;;Balanka;Karim;
 w0018;Mantǝma;gute Arbeit / danke;Bon travail / merci;1 · Salutations;;;Balanka;Karim;2026-09-30;w0018.webm;;ja;;;;
 w0019;bunǝma;es ist gut;c'est bon;1 · Salutations;;;Balanka;Karim;2026-09-30;w0019.webm;;ja;;;;
 w0009;Areena ʊtee?;Wohin gehst du?;Où vas-tu ?;2 · Questions et phrases utiles;;;Balanka;Karim;2026-09-30;;;ja;;;;
-w0010;ɖɔbǝ;hinausgehen;sortir;14 · Verbes et petites phrases;;n ɖɔbǝ – je sors;Balanka;Karim;2026-09-30;;;ja;;;;verbe
+w0010;ɖîbǝ;hinausgehen;sortir;14 · Verbes et petites phrases;;n ɖîbǝ – je sors;Balanka;"Karim; Ibrahim Malokia";2026-09-30;;;ja;;;;verbe
 w0011;n tee gʊya;ich gehe zum Markt;je vais au marché;2 · Questions et phrases utiles;;;Balanka;"Karim; Ibrahim Malokia";2026-09-30;;;ja;;;;
 w0012;n tee awaraka;ich gehe aufs Feld;je vais au champ;2 · Questions et phrases utiles;;;Balanka;"Karim; Ibrahim Malokia";2026-09-30;;;ja;;;;
 w0066;gitee;los geht's / gehen wir;on y va / allons-y;2 · Questions et phrases utiles;;;Balanka;Karim;2026-10-08;;;ja;;;;
@@ -31,7 +31,7 @@ w0069;akomma kabam;ich habe Hunger;j'ai faim;2 · Questions et phrases utiles;;;
 w0070;unyanɖou kabam;ich habe Durst;j'ai soif;2 · Questions et phrases utiles;;;Balanka;;2026-10-08;;;nein;;;;
 w0095;aŋunǝ uwara?;Wen suchst du?;Tu cherches qui ?;2 · Questions et phrases utiles;;;Balanka;Karim;2026-10-21;;;ja;;;;
 w0096;mɩnakɔ uwara?;Was suchst du?;Tu cherches quoi ?;2 · Questions et phrases utiles;;;Balanka;Karim;2026-10-21;;;ja;;;;
-w0097;asiga;gib mir / bring;donne-moi / amène;2 · Questions et phrases utiles;;;Balanka;Karim;2026-10-21;;;ja;;;;
+w0097;sǝ̂gǝm;gib mir;donne-moi;2 · Questions et phrases utiles;;;Balanka;"Karim; Ibrahim Malokia";2026-10-21;;;ja;;;;
 w0020;ama;ich (bin);je (suis);3 · Pronoms;;;Balanka;Karim;2026-09-30;;;ja;;;;
 w0021;owo;du (bist);tu (es);3 · Pronoms;;;Balanka;Karim;2026-09-30;;;ja;;;;
 w0022;are;er / sie (ist);il / elle (est);3 · Pronoms;;;Balanka;Karim;2026-09-30;;;ja;;;;
@@ -236,9 +236,9 @@ w0235;ayifala;der Junge;le garçon;15 · Les gens;;;Balanka;;2026-11-20;;;nein;;
 w0236;kokole;das Baby;le bébé;15 · Les gens;;;Balanka;;2026-11-20;;;nein;;;;
 w0237;usɩmbura;die Frau;la femme;15 · Les gens;;;Balanka;Karim;2026-11-20;;;ja;;;;
 w0238;usooro;der Mann;l'homme;15 · Les gens;;;Balanka;Karim;2026-11-20;;;ja;;;;
-w0239;upi;das Kind;l'enfant;15 · Les gens;bopi;;Balanka;Karim;2026-11-18;;;ja;;;;
+w0239;ʊpi;das Kind;l'enfant;15 · Les gens;bopi;;Balanka;"Karim; Ibrahim Malokia";2026-11-18;;;ja;;;;
 w0240;sara;laufen, zu Fuß gehen;marcher;14 · Verbes et petites phrases;;n sara – je marche;Balanka;;2026-11-20;;;nein;;;;verbe
-w0241;sa;sitzen;être assis(e);14 · Verbes et petites phrases;;n sa – je suis assis(e);Balanka;;2026-11-20;;;nein;;;;verbe
+w0241;sǝ̂;sitzen;être assis(e);14 · Verbes et petites phrases;;n sǝ̂ – je suis assis(e);Balanka;Ibrahim Malokia;2026-11-20;;;ja;;;;verbe
 w0242;ama naa;ich bin;je suis;3 · Pronoms;;;Balanka;;2026-11-20;;;nein;;;;
 w0243;owo naa;du bist;tu es;3 · Pronoms;;;Balanka;;2026-11-20;;;nein;;;;
 w0244;are naa;er / sie ist;il / elle est;3 · Pronoms;;;Balanka;;2026-11-20;;;nein;;;;
@@ -257,7 +257,7 @@ w0256;bayɩfala;der junge Mann;le jeune homme;15 · Les gens;;;Balanka;Karim;202
 w0257;bopɩgiya;die junge Frau;la jeune femme;15 · Les gens;;;Balanka;Karim;2026-11-25;;;ja;;;;
 w0258;ampala usooro;der kleine Bruder;le petit frère;17 · La famille;;;Balanka;Karim;2026-11-25;;;ja;;;;
 w0259;ampala usɩmbura;die kleine Schwester;la petite sœur;17 · La famille;;;Balanka;Karim;2026-11-25;;;ja;;;;
-w0260;atɔɔri;der Große;le grand;11 · Divers;;;Balanka;Karim;2026-11-25;;;ja;;;;
+w0260;kǝtrǝ;groß;grand(e);11 · Divers;;;Balanka;"Karim; Ibrahim Malokia";2026-11-25;;;ja;;;;
 w0261;ajala;der Kleine;le petit;11 · Divers;;;Balanka;Karim;2026-11-25;;;ja;;;;
 w0262;takaŋamama;helfen;aider;14 · Verbes et petites phrases;;;Balanka;Karim;2026-11-25;;;ja;;;;
 w0263;sere;lesen;lire;14 · Verbes et petites phrases;;;Balanka;Karim;2026-12-02;;;ja;;;;verbe
@@ -268,7 +268,7 @@ w0267;ʊpǝlǝ;die Straße;la route;18 · La nature et les chemins;;;Balanka;Kar
 w0268;lɔɔri;das Auto;la voiture;18 · La nature et les chemins;;;Balanka;Karim;2026-12-02;;;ja;;;;
 w0269;ntala;der Kieselstein;le caillou;18 · La nature et les chemins;atala;;Balanka;Karim;2026-12-02;;;ja;;;;
 w0270;gawara;das leere Feld;le champ vide;18 · La nature et les chemins;;;Balanka;Karim;2026-12-02;;;ja;;;;
-w0271;guyi;der Baum;l'arbre;18 · La nature et les chemins;ayi;;Balanka;Karim;2026-12-02;;;ja;;;;
+w0271;gʊyo;der Baum;l'arbre;18 · La nature et les chemins;ayi;;Balanka;"Karim; Ibrahim Malokia";2026-12-02;;;ja;;;;
 w0272;guyi gujala;der kleine Baum / die Pflanze;le petit arbre / la plante;18 · La nature et les chemins;;;Balanka;Karim;2026-12-02;;;ja;;;;
 w0273;aloki;die Süßkartoffel;la patate douce;13 · Manger et boire;;;Balanka;Karim;2026-12-02;;;ja;;;;
 w0274;koliko;Koliko (frittierte Yams-Pommes);le koliko (frites d'igname);13 · Manger et boire;;;Balanka;Karim;2026-12-02;;;ja;Spécialité du Togo. Le mot s'emploie aussi dans le sud du pays.;;;
