@@ -40,7 +40,7 @@ PAGES = [
 ]
 JS_PAGES = {"dict", "train", "participer"}
 # Vorübergehend ausgeblendete Seiten: nicht gebaut, nicht verlinkt. Zum Einblenden einfach entfernen.
-HIDDEN = {"participer", "grammaire"}
+HIDDEN = {"participer"}
 VISIBLE = [p for p in PAGES if p[0] not in HIDDEN]
 CUR_PAGE = ' aria-current="page"'
 CUR_LANG = ' aria-current="true"'
@@ -239,8 +239,8 @@ class Builder:
             "train": (f"{len(d['lessons'])} leçons · cartes, quiz, écriture" if fr
                       else f"{len(d['lessons'])} Lektionen · Karteikarten, Quiz, Schreiben"),
             "alphabet": "Les 32 lettres et leur ordre" if fr else "Die 32 Buchstaben und ihre Reihenfolge",
-            "grammaire": ("Pronoms, futur, négation, ordre des mots" if fr
-                          else "Pronomen, Zukunft, Verneinung, Satzbau"),
+            "grammaire": ("La phrase, les pronoms, les verbes, les adjectifs" if fr
+                          else "Satzbau, Pronomen, Verben, Adjektive"),
             "langue": "Origine, dialectes, écriture" if fr else "Herkunft, Dialekte, Schrift",
             "sources": "Littérature, licence, téléchargements" if fr else "Literatur, Lizenz, Downloads",
             "participer": "Corriger, ajouter, enregistrer" if fr else "Korrigieren, ergänzen, aufnehmen",
