@@ -239,8 +239,8 @@ class Builder:
             "train": (f"{len(d['lessons'])} leçons · cartes, quiz, écriture" if fr
                       else f"{len(d['lessons'])} Lektionen · Karteikarten, Quiz, Schreiben"),
             "alphabet": "Les 32 lettres et leur ordre" if fr else "Die 32 Buchstaben und ihre Reihenfolge",
-            "grammaire": ("La phrase, les pronoms, les verbes, les adjectifs" if fr
-                          else "Satzbau, Pronomen, Verben, Adjektive"),
+            "grammaire": ("La phrase, les pronoms, les verbes, les noms" if fr
+                          else "Satzbau, Pronomen, Verben, Nomen"),
             "langue": "Origine, dialectes, écriture" if fr else "Herkunft, Dialekte, Schrift",
             "sources": "Littérature, licence, téléchargements" if fr else "Literatur, Lizenz, Downloads",
             "participer": "Corriger, ajouter, enregistrer" if fr else "Korrigieren, ergänzen, aufnehmen",

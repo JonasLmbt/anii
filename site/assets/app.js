@@ -784,11 +784,11 @@
       return wrap;
     }
 
-    // Pronomen-Übung: Verben ändern sich nie, nur das Pronomen davor (nach Ibrahim Malokia).
+    // Pronomen-Übung: Verben ändern sich nie, nur das Pronomen davor (nach einem Sprecher aus Balanka).
     // Gefragt wird z. B. „nous · aller“ → „gɩ tee“; die Hälfte als Auswahl, die Hälfte zum Tippen.
     const PRONOUNS = [
-      { a: "n", fr: "je", de: "ich" }, { a: "ʊ", fr: "tu", de: "du" }, { a: "an", fr: "il / elle", de: "er / sie" },
-      { a: "gɩ", fr: "nous", de: "wir" }, { a: "ɩ", fr: "vous", de: "ihr" }, { a: "ban", fr: "ils / elles", de: "sie (Plural)" },
+      { a: "n", fr: "je", de: "ich" }, { a: "ʊ", fr: "tu", de: "du" }, { a: "a", fr: "il / elle", de: "er / sie" },
+      { a: "gɩ", fr: "nous", de: "wir" }, { a: "ɩ", fr: "vous", de: "ihr" }, { a: "ba", fr: "ils / elles", de: "sie (Plural)" },
     ];
     const isVerb = (e) => e.wt === "verbe";
     const verbGloss = (e) => tr(e).text.split(/[,/(]/)[0].trim();
