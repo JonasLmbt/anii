@@ -357,6 +357,10 @@
       store.del("anii_dirty");
       this.setUser(null);
     },
+    async rename(name) {
+      const r = await this.call("rename", { name });
+      this.setUser(r.name);
+    },
     async remove(password) {
       await this.call("delete", { password });
       // Konto ist weg: auch den Lernstand auf diesem Gerät nicht liegen lassen
@@ -405,34 +409,9 @@
     // Anmelden / Konto erstellen (freiwillig)
     function accountBox() {
       if (Account.user) {
-        const wrap = h("div", null);
-        const line = () => h("p", { class: "account in" }, t("a_logged_in", { name: Account.user }), " · ",
+        return h("p", { class: "account in" }, t("a_logged_in", { name: Account.user }), " · ",
           h("button", { class: "linkish inline", type: "button", onclick: async () => { await Account.logout(); route(); } }, t("a_logout")), " · ",
-          h("button", { class: "linkish inline", type: "button", onclick: askDelete }, t("a_delete")));
-        // Konto löschen: zur Sicherheit mit Passwort bestätigen
-        function askDelete() {
-          const pw = h("input", { type: "password", autocomplete: "current-password", required: true });
-          const msg = h("p", { class: "error", role: "alert" });
-          wrap.replaceChildren(h("form", { class: "panel account", onsubmit: async (ev) => {
-            ev.preventDefault();
-            msg.textContent = "";
-            try {
-              await Account.remove(pw.value);
-              accountNotice = t("a_deleted");
-              route();
-            } catch (err) { msg.textContent = t(err.code === "wrong" ? "a_err_pw" : "a_err_net"); }
-          } },
-            h("h2", null, t("a_delete")),
-            h("p", null, t("a_delete_info")),
-            h("label", { class: "field" }, t("a_password"), pw),
-            msg,
-            h("div", { class: "row gap" },
-              h("button", { class: "btn danger", type: "submit" }, t("a_delete_go")),
-              h("button", { class: "linkish inline", type: "button", onclick: () => wrap.replaceChildren(line()) }, t("a_cancel")))));
-          pw.focus();
-        }
-        wrap.append(line());
-        return wrap;
+          h("a", { href: "#/konto" }, t("a_manage")));
       }
       const box = h("div", { class: "panel account" });
       function show(mode) {
@@ -508,7 +487,103 @@
           h("summary", null, t("t_combine")),
           d.lessons.map((l) => h("label", null, h("input", { type: "checkbox", onchange: (ev) => { ev.target.checked ? picks.add(l.id) : picks.delete(l.id); upd(); } }), l.name)),
           go) : null,
-        h("button", { class: "linkish small", type: "button", onclick: () => { if (confirm(t("t_reset_confirm"))) { const now = Date.now(); for (const k of Object.keys(L)) L[k] = [0, 0, now]; store.set(LKEY, L); Account.changed(); route(); } } }, t("t_reset")));
+        Account.user ? null : h("button", { class: "linkish small", type: "button", onclick: () => { if (confirm(t("t_reset_confirm"))) { resetProgress(); route(); } } }, t("t_reset")));
+    }
+
+    // Alle Karten zurück auf Anfang; mit Konto gewinnt der neuere Stand auch auf dem Server
+    function resetProgress() {
+      const now = Date.now();
+      for (const k of Object.keys(L)) L[k] = [0, 0, now];
+      store.set(LKEY, L);
+      Account.changed();
+    }
+
+    // ---------------------------------------------------------- Konto verwalten (#/konto)
+    function viewAccount() {
+      const back = h("p", null, h("a", { href: "#/" }, t("a_back")));
+      if (!Account.user) return h("div", null, back, accountBox());
+      const notice = accountNotice;
+      accountNotice = "";
+      const done = (key) => { accountNotice = t(key); route(); };
+      const errText = (err) => t({ wrong: "a_err_pw", taken: "a_err_taken", name: "a_err_name", password: "a_err_password", too_many: "a_err_too_many" }[err.code] || "a_err_net");
+
+      // Lernstand: nur Karten der beiden Richtungen, nur Wörter, die es noch gibt
+      const ids = new Set(d.entries.map((e) => e.id));
+      const boxes = [0, 0, 0, 0, 0];
+      for (const [k, v] of Object.entries(L)) {
+        const [id, dir] = k.split("|");
+        if (ids.has(id) && (dir === "a" || dir === "x") && v[0] >= 1) boxes[Math.min(v[0], 5) - 1]++;
+      }
+      const practiced = d.entries.filter((e) => boxOf(e, "a") >= 1 || boxOf(e, "x") >= 1).length;
+      const sure = d.entries.filter((e) => boxOf(e, "a") >= 4 || boxOf(e, "x") >= 4).length;
+      const due = dueCards(d.entries).length;
+      const most = Math.max(1, ...boxes);
+      const stat = (n, label) => h("div", { class: "stat" }, h("strong", null, String(n)), h("span", null, label));
+
+      // Namen ändern
+      const nameIn = h("input", { autocomplete: "username", maxlength: "30", required: true, value: Account.user });
+      const nameMsg = h("p", { class: "error", role: "alert" });
+      const renameForm = h("form", { class: "panel", onsubmit: async (ev) => {
+        ev.preventDefault();
+        nameMsg.textContent = "";
+        try { await Account.rename(nameIn.value); done("a_renamed"); } catch (err) { nameMsg.textContent = errText(err); }
+      } },
+        h("h2", null, t("a_rename")),
+        h("label", { class: "field" }, t("a_new_name"), h("small", null, t("a_name_hint")), nameIn),
+        nameMsg,
+        h("button", { class: "btn", type: "submit" }, t("a_save")));
+
+      // Passwort ändern
+      const pwOld = h("input", { type: "password", autocomplete: "current-password", required: true });
+      const pwNew = h("input", { type: "password", autocomplete: "new-password", required: true });
+      const pwNew2 = h("input", { type: "password", autocomplete: "new-password", required: true });
+      const pwMsg = h("p", { class: "error", role: "alert" });
+      const pwForm = h("form", { class: "panel", onsubmit: async (ev) => {
+        ev.preventDefault();
+        pwMsg.textContent = "";
+        if (pwNew.value !== pwNew2.value) { pwMsg.textContent = t("a_err_mismatch"); return; }
+        try { await Account.call("password", { old: pwOld.value, new: pwNew.value }); done("a_pw_changed"); } catch (err) { pwMsg.textContent = errText(err); }
+      } },
+        h("h2", null, t("a_pw_change")),
+        h("label", { class: "field" }, t("a_pw_old"), pwOld),
+        h("label", { class: "field" }, t("a_pw_new"), h("small", null, t("a_password_hint")), pwNew),
+        h("label", { class: "field" }, t("a_password2"), pwNew2),
+        pwMsg,
+        h("button", { class: "btn", type: "submit" }, t("a_save")));
+
+      // Konto löschen: zur Sicherheit mit Passwort bestätigen
+      const delPw = h("input", { type: "password", autocomplete: "current-password", required: true });
+      const delMsg = h("p", { class: "error", role: "alert" });
+      const delForm = h("form", { class: "panel danger-zone", onsubmit: async (ev) => {
+        ev.preventDefault();
+        delMsg.textContent = "";
+        try { await Account.remove(delPw.value); accountNotice = t("a_deleted"); location.hash = "#/"; } catch (err) { delMsg.textContent = errText(err); }
+      } },
+        h("h2", null, t("a_delete")),
+        h("p", null, t("a_delete_info")),
+        h("label", { class: "field" }, t("a_password"), delPw),
+        delMsg,
+        h("button", { class: "btn danger", type: "submit" }, t("a_delete_go")));
+
+      return h("div", { class: "account-page" },
+        back,
+        h("h1", null, t("a_manage_title")),
+        h("p", { class: "lead" }, t("a_logged_as", { name: Account.user })),
+        notice ? h("p", { class: "notice", role: "status" }, notice) : null,
+        h("section", { class: "panel" },
+          h("h2", null, t("a_progress")),
+          h("div", { class: "stats" }, stat(practiced, t("a_st_practiced")), stat(sure, t("a_st_known")), stat(due, t("a_st_due"))),
+          h("h3", null, t("a_boxes")),
+          h("ol", { class: "box-dist" }, boxes.map((n, i) => h("li", null,
+            h("span", { class: "bl" }, t("a_box", { n: i + 1 })),
+            h("span", { class: "meter-bar" }, h("span", { style: `width:${Math.round((n / most) * 100)}%` })),
+            h("span", { class: "bn" }, String(n))))),
+          h("p", { class: "muted small" }, t("a_boxes_hint")),
+          h("button", { class: "btn", type: "button", onclick: () => { if (confirm(t("a_reset_confirm"))) { resetProgress(); done("a_reset_done"); } } }, t("a_reset")),
+          h("p", { class: "muted small" }, t("a_reset_info"))),
+        renameForm,
+        pwForm,
+        delForm);
     }
 
     function viewLesson(sel) {
@@ -874,6 +949,7 @@
       let view;
       if (parts[0] === "l" && parts[1]) view = viewLesson(parts[1]);
       else if (parts[0] === "p" && parts[2]) view = viewPractice(parts[1], parts[2]);
+      else if (parts[0] === "konto") view = viewAccount();
       else view = viewHome();
       root.replaceChildren(view);
       window.scrollTo(0, 0);

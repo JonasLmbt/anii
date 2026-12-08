@@ -244,10 +244,21 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.send(401, {"error": "login"})
         if path == "/api/progress":
             return self.send(200, {"cards": merge(con, u[0], p.get("cards") or {})})
+        if path == "/api/rename":
+            name = clean_name(p.get("name"))
+            key = name_key(name)
+            row = con.execute("SELECT id FROM users WHERE name_key = ?", (key,)).fetchone()
+            if row and row[0] != u[0]:
+                return self.send(409, {"error": "taken"})
+            con.execute("UPDATE users SET name = ?, name_key = ? WHERE id = ?", (name, key, u[0]))
+            return self.send(200, {"name": name})
+        if path in ("/api/password", "/api/delete") and throttled(f"u:{u[0]}"):
+            return self.send(429, {"error": "too_many"})
         if path == "/api/password":
             row = con.execute("SELECT pw FROM users WHERE id = ?", (u[0],)).fetchone()
             new = str(p.get("new") or "")
             if not check_pw(str(p.get("old") or ""), row[0]):
+                fail(f"u:{u[0]}")
                 return self.send(401, {"error": "wrong"})
             if len(new) < 6:
                 raise ValueError("password")
@@ -256,6 +267,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if path == "/api/delete":
             row = con.execute("SELECT pw FROM users WHERE id = ?", (u[0],)).fetchone()
             if not check_pw(str(p.get("password") or ""), row[0]):
+                fail(f"u:{u[0]}")
                 return self.send(401, {"error": "wrong"})
             con.execute("DELETE FROM users WHERE id = ?", (u[0],))
             return self.send(200, {"ok": True}, {"Set-Cookie": self.cookie("", 0)})

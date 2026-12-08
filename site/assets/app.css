@@ -346,3 +346,16 @@ button.tile-play:hover { border-color: var(--brand); }
 .gtable td b { color: var(--brand); }
 .btn.danger { background: var(--bad); color: #fff; border-color: var(--bad); }
 .notice { background: var(--good-soft); border-left: 2px solid var(--good); padding: .5rem .8rem; }
+
+/* Trainer: Konto verwalten */
+.account-page .panel h2 { margin-top: .2rem; font-size: 1.2rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: .6rem 0 1rem; }
+.stat { display: flex; flex-direction: column; padding: .6rem .7rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.stat strong { font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; color: var(--brand); }
+.stat span { font-size: .85rem; color: var(--muted); }
+.box-dist { list-style: none; padding: 0; margin: .4rem 0; }
+.box-dist li { display: grid; grid-template-columns: 4.5rem 1fr 2.5rem; align-items: center; gap: .6rem; padding: .15rem 0; font-size: .92rem; }
+.box-dist .meter-bar { height: 8px; }
+.box-dist .bn { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.danger-zone { border-color: var(--bad); }
+.danger-zone h2 { color: var(--bad); }
