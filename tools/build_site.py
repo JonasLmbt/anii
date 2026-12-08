@@ -153,7 +153,7 @@ class Builder:
 </main>
 <footer class="foot">
   <p>{esc(ui['footer_license'])} · <a href="{url(lang, 'sources')}">{esc(ui['nav']['sources'])}</a></p>
-  <p>{esc(ui['footer_contact'])} Jonas Lambrecht · <a href="mailto:Jonaslambrecht@web.de">Jonaslambrecht@web.de</a></p>
+  <p>{esc(ui['footer_contact'])} Jonas Lambrecht · <!--email_off--><a href="mailto:Jonaslambrecht@web.de">Jonaslambrecht@web.de</a><!--/email_off--></p>
   <p>{esc(ui['footer_data'])} {esc(fmt_date(self.data_date, lang))} · {esc(ui["d_results"].replace("{n}", str(len(self.data["entries"]))))} <span id="net" class="net"></span></p>
   <p id="audio-dl" hidden></p>
 </footer>
