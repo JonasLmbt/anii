@@ -37,11 +37,14 @@ PAGES = [
     ("langue", {"fr": "langue", "de": "sprache"}, "globe"),
     ("sources", {"fr": "sources", "de": "quellen"}, "book"),
     ("participer", {"fr": "participer", "de": "mitmachen"}, "hand-heart"),
+    ("prive", {"fr": "confidentialite", "de": "datenschutz"}, "book"),
 ]
 JS_PAGES = {"dict", "train", "participer"}
 # Vorübergehend ausgeblendete Seiten: nicht gebaut, nicht verlinkt. Zum Einblenden einfach entfernen.
 HIDDEN = {"participer"}
-VISIBLE = [p for p in PAGES if p[0] not in HIDDEN]
+# Nur in der Fußzeile verlinkt, nicht im Menü und nicht auf der Startseite.
+FOOTER_ONLY = {"prive"}
+VISIBLE = [p for p in PAGES if p[0] not in HIDDEN | FOOTER_ONLY]
 CUR_PAGE = ' aria-current="page"'
 CUR_LANG = ' aria-current="true"'
 ICONS = json.loads((ROOT / "tools" / "icons.json").read_text(encoding="utf-8"))
@@ -152,8 +155,7 @@ class Builder:
 {body}
 </main>
 <footer class="foot">
-  <p>{esc(ui['footer_license'])} · <a href="{url(lang, 'sources')}">{esc(ui['nav']['sources'])}</a></p>
-  <p>{esc(ui['footer_contact'])} Jonas Lambrecht · <!--email_off--><a href="mailto:Jonaslambrecht@web.de">Jonaslambrecht@web.de</a><!--/email_off--></p>
+  <p>{esc(ui['footer_license'])} · <a href="{url(lang, 'sources')}">{esc(ui['nav']['sources'])}</a> · <a href="{url(lang, 'prive')}">{esc(ui['nav']['prive'])}</a></p>
   <p>{esc(ui['footer_data'])} {esc(fmt_date(self.data_date, lang))} · {esc(ui["d_results"].replace("{n}", str(len(self.data["entries"]))))} <span id="net" class="net"></span></p>
   <p id="audio-dl" hidden></p>
 </footer>
@@ -218,6 +220,7 @@ class Builder:
             self.write(lang, "train", n["train"],
                        f'<div id="app" data-app="train"><p class="loading">{esc(ui["loading"])}</p></div>')
             self.write(lang, "sources", n["sources"], self.content(lang, "sources"))
+            self.write(lang, "prive", n["prive"], self.content(lang, "prive"))
             if "participer" not in HIDDEN:
                 self.write(lang, "participer", n["participer"], self.content(lang, "participer"))
         self.root_page()

@@ -10,13 +10,13 @@
     "dict": "Dictionnaire",
     "train": "Apprendre",
     "sources": "Sources",
-    "participer": "Participer"
+    "participer": "Participer",
+    "prive": "Confidentialité"
   },
   "skip": "Aller au contenu",
   "todo": "À compléter",
   "footer_license": "Contenus et données : CC BY-SA 4.0 · Code : MIT",
   "footer_data": "Données du",
-  "footer_contact": "Une erreur, une question ? Contact :",
   "offline_ready": "Disponible hors ligne",
   "offline_now": "Vous êtes hors ligne – le site fonctionne quand même.",
   "audio_dl": "Télécharger les enregistrements pour l’écoute hors ligne",
