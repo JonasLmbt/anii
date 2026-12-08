@@ -357,7 +357,16 @@
       store.del("anii_dirty");
       this.setUser(null);
     },
+    async remove(password) {
+      await this.call("delete", { password });
+      // Konto ist weg: auch den Lernstand auf diesem Gerät nicht liegen lassen
+      L = {};
+      store.del(LKEY);
+      store.del("anii_dirty");
+      this.setUser(null);
+    },
   };
+  let accountNotice = "";
   addEventListener("online", () => Account.sync());
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden" && store.get("anii_dirty", 0)) Account.sync(true);
@@ -396,14 +405,42 @@
     // Anmelden / Konto erstellen (freiwillig)
     function accountBox() {
       if (Account.user) {
-        return h("p", { class: "account in" }, t("a_logged_in", { name: Account.user }), " · ",
-          h("button", { class: "linkish inline", type: "button", onclick: async () => { await Account.logout(); route(); } }, t("a_logout")));
+        const wrap = h("div", null);
+        const line = () => h("p", { class: "account in" }, t("a_logged_in", { name: Account.user }), " · ",
+          h("button", { class: "linkish inline", type: "button", onclick: async () => { await Account.logout(); route(); } }, t("a_logout")), " · ",
+          h("button", { class: "linkish inline", type: "button", onclick: askDelete }, t("a_delete")));
+        // Konto löschen: zur Sicherheit mit Passwort bestätigen
+        function askDelete() {
+          const pw = h("input", { type: "password", autocomplete: "current-password", required: true });
+          const msg = h("p", { class: "error", role: "alert" });
+          wrap.replaceChildren(h("form", { class: "panel account", onsubmit: async (ev) => {
+            ev.preventDefault();
+            msg.textContent = "";
+            try {
+              await Account.remove(pw.value);
+              accountNotice = t("a_deleted");
+              route();
+            } catch (err) { msg.textContent = t(err.code === "wrong" ? "a_err_pw" : "a_err_net"); }
+          } },
+            h("h2", null, t("a_delete")),
+            h("p", null, t("a_delete_info")),
+            h("label", { class: "field" }, t("a_password"), pw),
+            msg,
+            h("div", { class: "row gap" },
+              h("button", { class: "btn danger", type: "submit" }, t("a_delete_go")),
+              h("button", { class: "linkish inline", type: "button", onclick: () => wrap.replaceChildren(line()) }, t("a_cancel")))));
+          pw.focus();
+        }
+        wrap.append(line());
+        return wrap;
       }
       const box = h("div", { class: "panel account" });
       function show(mode) {
         if (!mode) {
           box.className = "account hint";
-          box.replaceChildren(h("p", null, t("a_hint"), " ",
+          const notice = accountNotice;
+          accountNotice = "";
+          box.replaceChildren(notice ? h("p", { class: "notice", role: "status" }, notice) : "", h("p", null, t("a_hint"), " ",
             h("button", { class: "linkish inline", type: "button", onclick: () => show("login") }, t("a_login")), " · ",
             h("button", { class: "linkish inline", type: "button", onclick: () => show("register") }, t("a_register"))));
           return;
