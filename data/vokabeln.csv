@@ -195,10 +195,10 @@ w0194;n nyamǝ butǝra;ich trinke Wasser;je bois de l'eau;13 · Manger et boire;
 w0195;n nyamǝ koko;ich trinke Brei;je bois la bouillie;13 · Manger et boire;;;Balanka;M. Bouraima Karim;2026-11-12;;;ja;Même si on la mange, on dit « boire », parce qu'elle est liquide.;;;
 w0196;n;ich (vor dem Verb);je (devant le verbe);3 · Pronoms;;;Balanka;M. Malokia Ibrahim;2026-11-20;;;ja;Pronom sujet : il se place toujours devant le verbe, qui ne change pas.;;;
 w0197;ʊ;du (vor dem Verb);tu (devant le verbe);3 · Pronoms;;;Balanka;M. Malokia Ibrahim;2026-11-20;;;ja;Pronom sujet : il se place toujours devant le verbe, qui ne change pas.;;;
-w0198;a;er, sie (vor dem Verb);il, elle (devant le verbe);3 · Pronoms;;;Balanka;M. Malokia Ibrahim;2026-11-20;;;ja;Pronom sujet : il se place toujours devant le verbe, qui ne change pas.;;;
+w0198;an / a;er, sie (vor dem Verb);il, elle (devant le verbe);3 · Pronoms;;an tee – il va · a tee – il est allé;Balanka;M. Malokia Ibrahim;2026-11-20;;;ja;Pronom sujet, toujours devant le verbe. « an » pour le présent, « a » pour le passé.;;;
 w0199;gɩ;wir (vor dem Verb);nous (devant le verbe);3 · Pronoms;;;Balanka;M. Malokia Ibrahim;2026-11-20;;;ja;Pronom sujet : il se place toujours devant le verbe, qui ne change pas.;;;
 w0200;ɩ;ihr (vor dem Verb);vous (devant le verbe);3 · Pronoms;;;Balanka;M. Malokia Ibrahim;2026-11-20;;;ja;Pronom sujet : il se place toujours devant le verbe, qui ne change pas.;;;
-w0201;ba;sie, Plural (vor dem Verb);ils, elles (devant le verbe);3 · Pronoms;;;Balanka;M. Malokia Ibrahim;2026-11-20;;;ja;Pronom sujet : il se place toujours devant le verbe, qui ne change pas.;;;
+w0201;ban / ba;sie, Plural (vor dem Verb);ils, elles (devant le verbe);3 · Pronoms;;ban tee – ils vont · ba tee – ils sont allés;Balanka;M. Malokia Ibrahim;2026-11-20;;;ja;Pronom sujet, toujours devant le verbe. « ban » pour le présent, « ba » pour le passé.;;;
 w0202;tee;gehen;aller;14 · Verbes et petites phrases;;N tee gʊya. – Je vais au marché.;Balanka;M. Malokia Ibrahim;2026-11-20;;;ja;;;;verbe
 w0203;lǝǝ;machen, tun;faire;14 · Verbes et petites phrases;;N taa lǝǝ akɔre. – Je vais faire cela.;Balanka;M. Malokia Ibrahim;2026-11-20;;;ja;;;;verbe
 w0204;lǝǝ ntǝma;arbeiten;travailler;14 · Verbes et petites phrases;;;Balanka;M. Malokia Ibrahim;2026-11-20;;;ja;Littéralement : « faire le travail ».;;;verbe
@@ -293,3 +293,22 @@ w0295;ʊpi a jɩba;das Kind ist klein;l'enfant est petit;14 · Verbes et petites
 w0296;bopi ba jɩba;die Kinder sind klein;les enfants sont petits;14 · Verbes et petites phrases;;;Balanka;M. Malokia Ibrahim;2026-12-07;;;ja;On dit aussi « bopi bajala ».;;;
 w0297;gʊyo gʊ kǝtrǝka;ein großer Baum;un grand arbre;14 · Verbes et petites phrases;;;Balanka;M. Malokia Ibrahim;2026-12-07;;;ja;;;;
 w0298;ayi ɩnyɩʊmbɔ ɩ kǝtrǝ;zwei große Bäume;deux grands arbres;14 · Verbes et petites phrases;;;Balanka;M. Malokia Ibrahim;2026-12-07;;;ja;;;;
+w0299;abʊrʊ;der Elefant;l'éléphant;8 · Les animaux;;;Balanka;M. Bouraima Karim;2026-12-03;;;ja;;;;
+w0300;fʊga;waschen;laver;14 · Verbes et petites phrases;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;;;;verbe
+w0301;gatu;der Fluss;la rivière;18 · La nature et les chemins;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;;;;
+w0302;n tee atu;ich gehe Wasser holen;je vais chercher de l'eau;2 · Questions et phrases utiles;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;;;;
+w0303;toko;das Oberteil;le haut (vêtement);20 · Les vêtements;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;"À l'origine, le toko est un vêtement traditionnel ; aujourd'hui, le mot désigne tous les hauts.";;;
+w0304;sogoto;die Hose;le pantalon;20 · Les vêtements;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;;;;
+w0305;fǝla;die Kopfbedeckung;le couvre-chef;20 · Les vêtements;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;Pour tout ce qu'on porte sur la tête : chapeau, bonnet, casquette…;;;
+w0306;uwǝlǝ ukǝrka;ich bin froh;je suis content(e);2 · Questions et phrases utiles;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;;;;
+w0307;uwǝlǝ / gifolu;das Herz;le cœur;6 · Le corps;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;;;;
+w0308;boɖoboɖo;das Brot;le pain;9 · Au marché;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;;;;
+w0309;maŋgo;die Mango;la mangue;9 · Au marché;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;;;;
+w0310;acan;die Cashewnuss;la noix de cajou;9 · Au marché;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;;;;
+w0311;gacei;die schwarze Bohne;le haricot noir;9 · Au marché;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;;;;
+w0312;asi;die weiße Bohne;le haricot blanc;9 · Au marché;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;;;;
+w0313;kooro;alt;vieux, vieille;11 · Divers;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;;;;
+w0314;fɔɔlɛ;neu;nouveau, nouvelle;11 · Divers;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;;;;
+w0315;agbaɖo;der Mais;le maïs;9 · Au marché;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;;;;
+w0316;isɔŋɔ;die Hirse;le mil;9 · Au marché;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;;;;
+w0317;nfʊfʊga;die Seife;le savon;12 · La maison et la cuisine;;;Balanka;M. Bouraima Karim;2026-12-09;;;ja;;;;
