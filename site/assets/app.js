@@ -897,10 +897,11 @@
     }
 
     // Pronomen-Übung: Verben ändern sich nie, nur das Pronomen davor (nach einem Sprecher aus Balanka).
+    // 3. Person: an/ban = Gegenwart (gefragt), a/ba = Vergangenheit (beim Tippen auch richtig).
     // Gefragt wird z. B. „nous · aller“ → „gɩ tee“; die Hälfte als Auswahl, die Hälfte zum Tippen.
     const PRONOUNS = [
-      { a: "n", fr: "je", de: "ich" }, { a: "ʊ", fr: "tu", de: "du" }, { a: "a", fr: "il / elle", de: "er / sie" },
-      { a: "gɩ", fr: "nous", de: "wir" }, { a: "ɩ", fr: "vous", de: "ihr" }, { a: "ba", fr: "ils / elles", de: "sie (Plural)" },
+      { a: "n", fr: "je", de: "ich" }, { a: "ʊ", fr: "tu", de: "du" }, { a: "an", alt: "a", fr: "il / elle", de: "er / sie" },
+      { a: "gɩ", fr: "nous", de: "wir" }, { a: "ɩ", fr: "vous", de: "ihr" }, { a: "ban", alt: "ba", fr: "ils / elles", de: "sie (Plural)" },
     ];
     const isVerb = (e) => e.wt === "verbe";
     const verbGloss = (e) => tr(e).text.split(/[,/(]/)[0].trim();
@@ -923,7 +924,7 @@
           const others = shuffle(PRONOUNS.filter((x) => x !== pr)).slice(0, 3).map((x) => `${x.a} ${e.a}`);
           out.push({ kind: "choice", c, prompt, label: t("t_q_pron"), choices: shuffle([answer, ...others]), answer, solution: answer });
         } else {
-          out.push({ kind: "input", c, prompt, anii: true, label: t("t_q_pron"), answers: [answer], solution: answer });
+          out.push({ kind: "input", c, prompt, anii: true, label: t("t_q_pron"), answers: pr.alt ? [answer, `${pr.alt} ${e.a}`] : [answer], solution: answer });
         }
       }
       return out;
