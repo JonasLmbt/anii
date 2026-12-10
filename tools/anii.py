@@ -122,6 +122,11 @@ def sort_key(word):
     return (prim, nfc(word))
 
 
+def headword(word, wortart=""):
+    """Stichwort zum Sortieren: Verben stehen in der 1. Person („n tee“), einsortiert werden sie beim Verb."""
+    return re.sub(r"^n\s+", "", word) if wortart == "verbe" else word
+
+
 def first_letter(word):
     for t in tokens(word):
         if t in _RANK:

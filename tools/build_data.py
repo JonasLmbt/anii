@@ -286,7 +286,7 @@ def build(entries, speakers, alphabet_rows, report, out):
     audio_bytes = 0
     lessons = {}
     site_entries = []
-    for e in sorted(entries, key=lambda x: anii.sort_key(x["anii"])):
+    for e in sorted(entries, key=lambda x: anii.sort_key(anii.headword(x["anii"], x["wortart"]))):
         audio = find_audio(e, report)
         if audio and not speaker_ok(e, "sprecher", spk, report):
             audio = None
@@ -304,7 +304,7 @@ def build(entries, speakers, alphabet_rows, report, out):
         lid = anii.slug(e["lektion"])
         lessons.setdefault(lid, {"id": lid, "name": e["lektion"], "n": 0})
         lessons[lid]["n"] += 1
-        item = {"id": e["id"], "a": e["anii"], "l": lid, "fl": anii.first_letter(e["anii"]) or ""}
+        item = {"id": e["id"], "a": e["anii"], "l": lid, "fl": anii.first_letter(anii.headword(e["anii"], e["wortart"])) or ""}
         for src, dst in (("deutsch", "de"), ("francais", "fr"), ("plural", "pl"), ("beispiel", "ex"),
                          ("dialekt", "dia"), ("quelle", "src"), ("datum", "date"), ("sprecher", "sp"), ("notiz", "no"), ("wortart", "wt")):
             if e[src]:

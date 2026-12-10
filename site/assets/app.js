@@ -898,13 +898,15 @@
 
     // Pronomen-Übung: Verben ändern sich nie, nur das Pronomen davor (nach einem Sprecher aus Balanka).
     // Gefragt wird die Gegenwart (Pronomen mit n: ʊn, an, gɩn, ɩn, ban); die Form ohne n gilt beim Tippen auch.
-    // Gefragt wird z. B. „nous · aller“ → „gɩn tee“; die Hälfte als Auswahl, die Hälfte zum Tippen.
+    // Verben stehen im Wörterbuch in der 1. Person („n tee – je vais“); gefragt wird z. B. „n tee → nous“ → „gɩn tee“.
+    // Die Hälfte als Auswahl, die Hälfte zum Tippen.
     const PRONOUNS = [
       { a: "n", fr: "je", de: "ich" }, { a: "ʊn", alt: "ʊ", fr: "tu", de: "du" }, { a: "an", alt: "a", fr: "il / elle", de: "er / sie" },
       { a: "gɩn", alt: "gɩ", fr: "nous", de: "wir" }, { a: "ɩn", alt: "ɩ", fr: "vous", de: "ihr" }, { a: "ban", alt: "ba", fr: "ils / elles", de: "sie (Plural)" },
     ];
+    const ASKED = PRONOUNS.slice(1); // „n“ steht schon in der Frage
     const isVerb = (e) => e.wt === "verbe";
-    const verbGloss = (e) => tr(e).text.split(/[,/(]/)[0].trim();
+    const verbStem = (e) => e.a.replace(/^n\s+/i, "");
     function pronounQuestions(s) {
       const verbs = s.entries.filter(isVerb);
       if (!verbs.length) return [];
@@ -916,15 +918,18 @@
       const out = [];
       for (let i = 0; out.length < ROUND && i < ROUND * 3; i++) {
         const e = ranked[i % ranked.length].e;
-        const pr = PRONOUNS[Math.floor(Math.random() * PRONOUNS.length)];
-        const answer = `${pr.a} ${e.a}`;
-        const prompt = h("div", null, h("div", { class: "q-main" }, `${pr[LANG]} · ${verbGloss(e)}`));
+        const pr = ASKED[Math.floor(Math.random() * ASKED.length)];
+        const stem = verbStem(e);
+        const answer = `${pr.a} ${stem}`;
+        const prompt = h("div", null,
+          h("div", { class: "q-main" }, h("span", { lang: "blo" }, e.a), " → ", pr[LANG]),
+          h("div", { class: "muted" }, tr(e).text));
         const c = { e, dir: "p" };
         if (out.length % 2 === 0) {
-          const others = shuffle(PRONOUNS.filter((x) => x !== pr)).slice(0, 3).map((x) => `${x.a} ${e.a}`);
+          const others = shuffle(PRONOUNS.filter((x) => x !== pr)).slice(0, 3).map((x) => `${x.a} ${stem}`);
           out.push({ kind: "choice", c, prompt, label: t("t_q_pron"), choices: shuffle([answer, ...others]), answer, solution: answer });
         } else {
-          out.push({ kind: "input", c, prompt, anii: true, label: t("t_q_pron"), answers: pr.alt ? [answer, `${pr.alt} ${e.a}`] : [answer], solution: answer });
+          out.push({ kind: "input", c, prompt, anii: true, label: t("t_q_pron"), answers: pr.alt ? [answer, `${pr.alt} ${stem}`] : [answer], solution: answer });
         }
       }
       return out;
