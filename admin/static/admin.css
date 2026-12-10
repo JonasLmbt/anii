@@ -94,3 +94,10 @@ main.wrap:has(.grid-table) { max-width: 1400px; }
 
 /* ---------- Eingang ---------- */
 .grid-table tr.warn td { background: var(--warn-soft); }
+.recprog { display: grid; gap: .15rem; margin-bottom: 2rem; }
+.recprog-row { display: grid; grid-template-columns: minmax(0, 1fr) 30% 3.2rem; gap: .7rem; align-items: center; width: 100%; background: none; border: 0; border-radius: 6px; padding: .35rem .5rem; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.recprog-row:hover, .recprog-row:focus-visible, .recprog-row.on { background: var(--brand-soft); }
+.recprog-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recprog-bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.recprog-bar span { display: block; height: 100%; background: var(--good); }
+.recprog-pct { text-align: right; font-variant-numeric: tabular-nums; }

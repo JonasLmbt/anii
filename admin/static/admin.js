@@ -441,11 +441,24 @@
     const only = h("input", { type: "checkbox", checked: REC.onlyMissing });
     const pl = h("input", { type: "checkbox", checked: REC.plural });
     const count = h("p", { class: "muted" });
+    const progress = h("div", { class: "recprog" });
     const upd = () => {
       REC.lesson = sel.value; REC.onlyMissing = only.checked; REC.plural = pl.checked;
       const all = recList();
       const todo = all.filter(missing);
       count.textContent = `${all.length} Wörter, davon ${todo.length} mit fehlender Aufnahme.`;
+      // Fortschritt je Lektion: Anteil der Wörter ohne fehlende Aufnahme (Plural zählt mit, wenn angehakt)
+      progress.replaceChildren(...d.lessons.map((l) => {
+        const words = d.entries.filter((e) => e.lektion === l);
+        if (!words.length) return null;
+        const done = words.filter((e) => !missing(e)).length;
+        const pct = Math.round((done / words.length) * 100);
+        return h("button", { type: "button", class: "recprog-row" + (l === REC.lesson ? " on" : ""), title: `${done} von ${words.length} Wörtern aufgenommen`,
+          onclick: () => { sel.value = l; upd(); } },
+          h("span", { class: "recprog-name" }, l),
+          h("span", { class: "recprog-bar" }, h("span", { style: `width:${pct}%` })),
+          h("span", { class: "recprog-pct" }, `${pct} %`));
+      }).filter(Boolean));
     };
     [sel, only, pl].forEach((x) => x.addEventListener("change", upd));
     const qs = queueStatus();
@@ -466,7 +479,9 @@
           viewRecord(list, 0);
         } }, "● Starten")),
       h("p", { class: "muted small" }, "Bitte nur mit Einverständnis der Eltern aufnehmen. Namen der Kinder werden nirgends gespeichert oder veröffentlicht."),
-      qs);
+      qs,
+      h("h2", null, "Aufgenommen je Lektion"),
+      progress);
     upd();
   }
 
