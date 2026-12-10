@@ -26,8 +26,8 @@ CSV_FILE = DATA / "vokabeln.csv"
 AUDIO_DIR = DATA / "audio"
 
 COLUMNS = ["id", "anii", "deutsch", "francais", "lektion", "plural", "beispiel", "dialekt",
-           "quelle", "datum", "audio", "sprecher", "audio_plural", "sprecher_plural", "geprueft", "notiz", "wortart"]
-OPTIONAL_COLUMNS = {"id", "sprecher", "deutsch", "francais", "audio_plural", "sprecher_plural", "wortart"}  # neuere Spalten; eine Übersetzungsspalte reicht
+           "quelle", "datum", "audio", "sprecher", "audio_plural", "sprecher_plural", "geprueft", "notiz", "wortart", "ausgeblendet"]
+OPTIONAL_COLUMNS = {"id", "sprecher", "deutsch", "francais", "audio_plural", "sprecher_plural", "wortart", "ausgeblendet"}  # neuere Spalten; eine Übersetzungsspalte reicht
 ANII_FIELDS = {"anii", "plural"}  # reiner Anii-Text (Beispielsätze können Übersetzungen enthalten)
 AUDIO_EXT = (".mp3", ".ogg", ".opus", ".m4a", ".webm", ".wav")
 ID_RE = re.compile(r"^w\d{4,}$")
@@ -209,6 +209,8 @@ def validate(header, rows, report, fix=False):
         else:
             report.warn(where, f"„geprueft“ = „{e['geprueft']}“, erwartet ja oder nein")
             e["geprueft"] = "nein"
+        # ausgeblendet = ja: bleibt in der Tabelle, erscheint aber nicht auf der Website
+        e["ausgeblendet"] = "ja" if anii.lower(e["ausgeblendet"]) in ("ja", "oui", "yes", "x", "1") else ""
 
         if e["datum"] and not re.match(r"^\d{4}(-\d{2}(-\d{2})?)?$", e["datum"]):
             report.warn(where, f"Datum „{e['datum']}“ bitte als JJJJ-MM-TT, JJJJ-MM oder JJJJ")
@@ -286,6 +288,9 @@ def build(entries, speakers, alphabet_rows, report, out):
     audio_bytes = 0
     lessons = {}
     site_entries = []
+    hidden_audio = {e[c] or f"{e['id']}{s}{x}" for e in entries if e["ausgeblendet"] == "ja"
+                    for c, s in (("audio", ""), ("audio_plural", "-pl")) for x in AUDIO_EXT}
+    entries = [e for e in entries if e["ausgeblendet"] != "ja"]  # ausgeblendete Wörter nicht veröffentlichen
     for e in sorted(entries, key=lambda x: anii.sort_key(anii.headword(x["anii"], x["wortart"]))):
         audio = find_audio(e, report)
         if audio and not speaker_ok(e, "sprecher", spk, report):
@@ -320,7 +325,7 @@ def build(entries, speakers, alphabet_rows, report, out):
     if AUDIO_DIR.is_dir():
         for f in sorted(AUDIO_DIR.iterdir()):
             alpha_audio = {r.get(c) for r in alphabet_rows for c in ("audio", "audio_wort")}  # gehören zum Alphabet
-            if f.is_file() and f.suffix.lower() in AUDIO_EXT and f.name not in used_audio and f.name not in alpha_audio:
+            if f.is_file() and f.suffix.lower() in AUDIO_EXT and f.name not in used_audio and f.name not in alpha_audio and f.name not in hidden_audio:
                 report.info(f"data/audio/{f.name}", "Datei wird von keinem Eintrag benutzt")
 
     ids = {e["id"] for e in entries}

@@ -101,3 +101,5 @@ main.wrap:has(.grid-table) { max-width: 1400px; }
 .recprog-bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
 .recprog-bar span { display: block; height: 100%; background: var(--good); }
 .recprog-pct { text-align: right; font-variant-numeric: tabular-nums; }
+.list li.is-hidden .a, .list li.is-hidden .f { opacity: .5; text-decoration: line-through; }
+.hidden-tag { font-size: .75rem; padding: .05rem .45rem; border-radius: 99px; background: var(--warn-soft); color: var(--ink); }

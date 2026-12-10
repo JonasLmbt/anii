@@ -215,6 +215,7 @@ def entry_from(payload):
     if m:
         e["datum"] = f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
     e["geprueft"] = "ja" if str(payload.get("geprueft", "")).lower() in ("ja", "true", "1", "on") else "nein"
+    e["ausgeblendet"] = "ja" if str(payload.get("ausgeblendet", "")).lower() in ("ja", "true", "1", "on") else ""
     return e
 
 
@@ -286,6 +287,8 @@ def normalize_fields(fields):
             v = anii.anii_spelling(v)  # d → ɖ
         if c == "geprueft":
             v = "ja" if v.lower() in ("ja", "true", "1", "on", "oui") else "nein"
+        if c == "ausgeblendet":
+            v = "ja" if v.lower() in ("ja", "true", "1", "on", "oui") else ""
         out[c] = v
     return out
 

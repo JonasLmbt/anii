@@ -89,10 +89,10 @@
       const rows = d.entries.filter((e) => (!S.lesson || e.lektion === S.lesson) &&
         (!f || fold([e.id, e.anii, e.francais, e.deutsch, e.plural].join(" ")).includes(f)));
       count.textContent = `${rows.length} von ${d.entries.length} Wörtern`;
-      list.replaceChildren(...rows.map((e) => h("li", null, h("button", { type: "button", onclick: () => viewForm(e) },
+      list.replaceChildren(...rows.map((e) => h("li", { class: e.ausgeblendet === "ja" ? "is-hidden" : null }, h("button", { type: "button", onclick: () => viewForm(e) },
         h("span", { class: "a", lang: "blo" }, e.anii),
         h("span", { class: "f" }, e.francais || e.deutsch),
-        h("span", { class: "tags" }, e._audio ? "🔊" : "", e.geprueft === "ja" ? "✓" : "", e.lektion.split("·")[0].trim()),
+        h("span", { class: "tags" }, e.ausgeblendet === "ja" ? h("span", { class: "hidden-tag" }, "ausgeblendet") : "", e._audio ? "🔊" : "", e.geprueft === "ja" ? "✓" : "", e.lektion.split("·")[0].trim()),
         h("span", { class: "id" }, e.id)))));
     }
     q.addEventListener("input", () => { S.q = q.value; render(); });
@@ -166,6 +166,8 @@
     F.sprecher = spk;
     const ok = h("input", { type: "checkbox", name: "geprueft", checked: e.geprueft === "ja" });
     F.geprueft = ok;
+    const hid = h("input", { type: "checkbox", name: "ausgeblendet", checked: e.ausgeblendet === "ja" });
+    F.ausgeblendet = hid;
     const msgs = h("ul", { class: "msgs", "aria-live": "polite" });
 
     const collect = () => {
@@ -221,10 +223,13 @@
         field("quelle", "Quelle", { hint: "Person, Buch, Wortliste …" }),
         field("datum", "Datum", { type: "date" }),
         h("label", { class: "field" }, "Sprecher (für die Aufnahme)", spk),
-        h("label", { class: "row-check wide" }, ok, "Herkunft geprüft (von jemandem aus Balanka bestätigt)")),
+        h("label", { class: "row-check wide" }, ok, "Herkunft geprüft (von jemandem aus Balanka bestätigt)"),
+        h("label", { class: "row-check wide" }, hid, "Ausgeblendet – bleibt im Editor, erscheint aber nicht auf der Website")),
       lessons, h("datalist", { id: "wortarten" }, ["verbe", "nom", "adjectif", "pronom", "expression"].map((w) => h("option", { value: w }))), msgs,
       h("div", { class: "actions" }, btns,
         h("button", { class: "btn", type: "button", onclick: () => { viewList(); } }, "Zurück"),
+        !isNew ? h("button", { class: "btn", type: "button", onclick: () => { hid.checked = !hid.checked; save(false); } },
+          e.ausgeblendet === "ja" ? "Wieder einblenden" : "Ausblenden") : null,
         !isNew ? h("button", { class: "btn danger", type: "button", onclick: async () => {
           if (!confirm(`„${e.anii}“ (${e.id}) wirklich löschen? Die ID wird nicht neu vergeben.`)) return;
           try { const r = await api("delete", { id: e.id }); toast(pushNote(r.push)); await load(); viewList(); } catch (err) { toast(err.message, true); }
@@ -428,7 +433,7 @@
   function recList() {
     const d = S.data;
     const order = (l) => { const i = d.lessons.indexOf(l); return i < 0 ? 999 : i; };
-    return d.entries.filter((e) => !REC.lesson || e.lektion === REC.lesson)
+    return d.entries.filter((e) => e.ausgeblendet !== "ja" && (!REC.lesson || e.lektion === REC.lesson))
       .sort((a, b) => order(a.lektion) - order(b.lektion) || a.id.localeCompare(b.id));
   }
 
@@ -449,7 +454,7 @@
       count.textContent = `${all.length} Wörter, davon ${todo.length} mit fehlender Aufnahme.`;
       // Fortschritt je Lektion: Anteil der Wörter ohne fehlende Aufnahme (Plural zählt mit, wenn angehakt)
       progress.replaceChildren(...d.lessons.map((l) => {
-        const words = d.entries.filter((e) => e.lektion === l);
+        const words = d.entries.filter((e) => e.lektion === l && e.ausgeblendet !== "ja");
         if (!words.length) return null;
         const done = words.filter((e) => !missing(e)).length;
         const pct = Math.round((done / words.length) * 100);
