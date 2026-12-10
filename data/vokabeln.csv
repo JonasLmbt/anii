@@ -11,7 +11,7 @@ w0092;Ntǝmafe?;Und die Arbeit?;Et le travail ?;1 · Salutations;;;Balanka;M. Bo
 w0065;ulǝǝsee;die Arbeit?;le travail ?;1 · Salutations;ilǝǝsee;;Balanka;M. Bouraima Karim;2026-10-08;;;ja;Souvent employé comme question : « Comment s'est passé le travail ? ». Réponse : « gikooma » (grâce à Dieu).;w0065-pl.webm;;
 w0093;n pɩ ma sogonyɩ;ich bin gekommen, um dich zu begrüßen;je suis venu pour te saluer;1 · Salutations;;;Balanka;M. Bouraima Karim;2026-10-21;w0093.webm;;ja;;;;
 w0007;Minǝbayitɔɔ?;Wie heißt du?;Comment tu t'appelles ?;1 · Salutations;;;Balanka;M. Bouraima Karim;2026-09-30;w0007.webm;;ja;Réponse : « ntane … » (je m'appelle …).;;;
-w0008;n tane;ich heiße;je m'appelle;1 · Salutations;;;Balanka;M. Bouraima Karim;2026-09-30;w0008.webm;;ja;;;;
+w0008;n tane;ich heiße;je m'appelle;1 · Salutations;;n tane … – je m'appelle …;Balanka;M. Bouraima Karim;2026-09-30;w0008.webm;;ja;;;;verbe
 w0013;Bulǝsee;auf Wiedersehen / bis später;au revoir / à plus tard;1 · Salutations;Bulǝseema;;Balanka;M. Bouraima Karim;2026-09-30;w0013.webm;;ja;"Se dit quand on se revoit le même jour ; sinon on dit « Bupǝragǝsǝŋ ».";w0013-pl.webm;;
 w0014;cɔɔpɩ;geh und komm wieder;aller revenir;1 · Salutations;;;Balanka;M. Bouraima Karim;2026-09-30;w0014.webm;;ja;Se dit à quelqu'un qui s'en va.;;;
 w0015;Bupǝragǝsǝŋ;bis morgen;à demain;1 · Salutations;;;Balanka;M. Bouraima Karim;2026-09-30;w0015.webm;;ja;;;;
@@ -19,7 +19,7 @@ w0016;Buruku naŋǝrǝtu;Gute Nacht;Bonne nuit;1 · Salutations;;;Balanka;M. Bou
 w0018;Mantǝma;gute Arbeit / danke;Bon travail / merci;1 · Salutations;;;Balanka;M. Bouraima Karim;2026-09-30;w0018.webm;;ja;;;;
 w0019;bunǝma;es ist gut;c'est bon;1 · Salutations;;;Balanka;M. Bouraima Karim;2026-09-30;w0019.webm;;ja;;;;
 w0009;Areena ʊtee?;Wohin gehst du?;Où vas-tu ?;2 · Questions et phrases utiles;;;Balanka;M. Bouraima Karim;2026-09-30;w0009.webm;;ja;;;;
-w0010;ɖîbǝ;hinausgehen;sortir;14 · Verbes et petites phrases;;n ɖîbǝ – je sors;Balanka;"M. Bouraima Karim; M. Malokia Ibrahim";2026-09-30;w0010.webm;;ja;;;;verbe
+w0010;n ɖîbǝ;ich gehe hinaus;je sors;14 · Verbes et petites phrases;;;Balanka;"M. Bouraima Karim; M. Malokia Ibrahim";2026-09-30;w0010.webm;;ja;;;;verbe
 w0011;n tee gʊya;ich gehe zum Markt;je vais au marché;2 · Questions et phrases utiles;;;Balanka;"M. Bouraima Karim; M. Malokia Ibrahim";2026-09-30;w0011.webm;;ja;;;;
 w0012;n tee awaraka;ich gehe aufs Feld;je vais au champ;2 · Questions et phrases utiles;;;Balanka;"M. Bouraima Karim; M. Malokia Ibrahim";2026-09-30;w0012.webm;;ja;;;;
 w0066;gitee;los geht's / gehen wir;on y va / allons-y;2 · Questions et phrases utiles;;;Balanka;M. Bouraima Karim;2026-10-08;w0066.webm;;ja;;;;
@@ -161,7 +161,7 @@ w0017;buruku;Gott;dieu;11 · Divers;;;Balanka;M. Bouraima Karim;2026-09-30;w0017
 w0051;aki;der Tod;la mort;11 · Divers;;;Balanka;M. Bouraima Karim;2026-10-08;w0051.webm;;ja;;;;
 w0162;butǝra;das Wasser;l'eau;11 · Divers;;;Balanka;M. Bouraima Karim;2026-11-05;w0162.webm;;ja;;;;
 w0163;ntǝma;die Arbeit;le travail;11 · Divers;;;Balanka;"M. Bouraima Karim; M. Malokia Ibrahim";2026-11-11;w0163.webm;;ja;;;;
-w0164;tʊma;kommen;venir;14 · Verbes et petites phrases;;n tʊma gʊya – je viens du marché;Balanka;M. Bouraima Karim;2026-11-11;;;ja;;;;verbe
+w0164;n tʊma;ich komme;je viens;14 · Verbes et petites phrases;;n tʊma gʊya – je viens du marché;Balanka;M. Bouraima Karim;2026-11-11;;;ja;;;;verbe
 w0165;arena ʊ tʊ;Woher kommst du?;Tu viens d'où ?;2 · Questions et phrases utiles;;;Balanka;M. Bouraima Karim;2026-11-11;;;ja;;;;
 w0166;ma kookari;mit Mut / nur Mut;avec courage / bon courage;1 · Salutations;;;Balanka;M. Bouraima Karim;2026-11-11;;;ja;Se dit par exemple à quelqu'un qui travaille.;;;
 w0167;lɔkɔ;der Brunnen;le puits;11 · Divers;;;Balanka;M. Bouraima Karim;2026-11-11;w0167.webm;;ja;;;;
@@ -180,7 +180,7 @@ w0179;nkɔla;der Reibstein;la pierre à écraser;12 · La maison et la cuisine;;
 w0180;gikolipiri;der kleine Reibstein;la petite pierre à écraser;12 · La maison et la cuisine;;;Balanka;M. Bouraima Karim;2026-11-11;w0180.webm;;ja;Petite pierre avec laquelle on écrase les aliments sur le nkɔla.;;;
 w0181;ma;mit, und;avec, et;2 · Questions et phrases utiles;;;Balanka;"M. Bouraima Karim; M. Malokia Ibrahim";2026-11-11;w0181.webm;;ja;Sert aussi à commencer la négation (ma … na).;;;
 w0182;sikiri;der Zucker;le sucre;9 · Au marché;;;Balanka;M. Bouraima Karim;2026-11-11;;;ja;;;;
-w0183;sɔɔlɛ;mögen, lieben;aimer;14 · Verbes et petites phrases;;n sɔɔlɛ – j'aime;Balanka;"M. Bouraima Karim; M. Malokia Ibrahim";2026-11-12;w0183.webm;;ja;;;;verbe
+w0183;n sɔɔlɛ;ich mag, ich liebe;j'aime;14 · Verbes et petites phrases;;;Balanka;"M. Bouraima Karim; M. Malokia Ibrahim";2026-11-12;w0183.webm;;ja;;;;verbe
 w0184;gayipiri;der Stuhl, die Sitzgelegenheit;la chaise, le siège;12 · La maison et la cuisine;;;Balanka;M. Bouraima Karim;2026-11-12;w0184.webm;;ja;Désigne tout ce sur quoi on peut s'asseoir.;;;
 w0185;ŋkǝma;die Soße;la sauce;13 · Manger et boire;;;Balanka;M. Bouraima Karim;2026-11-12;w0185.webm;;ja;;;;
 w0186;rɔɔba;das Plastik;le plastique;11 · Divers;;;Balanka;M. Bouraima Karim;2026-11-12;w0186.webm;;ja;;;;
@@ -199,34 +199,33 @@ w0198;an / a;er, sie (vor dem Verb);il, elle (devant le verbe);3 · Pronoms;;an 
 w0199;gɩn / gɩ;wir (vor dem Verb);nous (devant le verbe);3 · Pronoms;;gɩn lǝǝ – nous faisons;Balanka;M. Malokia Ibrahim;2026-11-20;;;ja;Pronom sujet, toujours devant le verbe. « gɩn » pour le présent, « gɩ » pour le passé.;;;
 w0200;ɩn / ɩ;ihr (vor dem Verb);vous (devant le verbe);3 · Pronoms;;ɩn lǝǝ – vous faites;Balanka;M. Malokia Ibrahim;2026-11-20;;;ja;Pronom sujet, toujours devant le verbe. « ɩn » pour le présent, « ɩ » pour le passé.;;;
 w0201;ban / ba;sie, Plural (vor dem Verb);ils, elles (devant le verbe);3 · Pronoms;;ban lǝǝ – ils font · ba tee – ils sont allés;Balanka;M. Malokia Ibrahim;2026-11-20;;;ja;Pronom sujet, toujours devant le verbe. « ban » pour le présent, « ba » pour le passé.;;;
-w0202;tee;gehen;aller;14 · Verbes et petites phrases;;N tee gʊya. – Je vais au marché.;Balanka;M. Malokia Ibrahim;2026-11-20;w0202.webm;;ja;;;;verbe
-w0203;lǝǝ;machen, tun;faire;14 · Verbes et petites phrases;;N taa lǝǝ akɔre. – Je vais faire cela.;Balanka;M. Malokia Ibrahim;2026-11-20;w0203.webm;;ja;Pour nommer le verbe : « ʊ lǝǝ » (gérondif). Seul, « lǝǝ » est l’impératif : « fais ! ».;;;verbe
-w0204;lǝǝ ntǝma;arbeiten;travailler;14 · Verbes et petites phrases;;;Balanka;M. Malokia Ibrahim;2026-11-20;w0204.webm;;ja;Littéralement : « faire le travail ».;;;verbe
-w0205;wara;wollen, suchen;vouloir, chercher;14 · Verbes et petites phrases;;n wara – je cherche, je veux;Balanka;M. Malokia Ibrahim;2026-11-20;w0205.webm;;ja;Comme tous les verbes, il ne change pas selon la personne.;;;verbe
+w0202;n tee;ich gehe;je vais;14 · Verbes et petites phrases;;N tee gʊya. – Je vais au marché.;Balanka;M. Malokia Ibrahim;2026-11-20;w0202.webm;;ja;;;;verbe
+w0203;n lǝǝ;ich mache, ich tue;je fais;14 · Verbes et petites phrases;;N taa lǝǝ akɔre. – Je vais faire cela.;Balanka;M. Malokia Ibrahim;2026-11-20;w0203.webm;;ja;Pour nommer le verbe : « ʊ lǝǝ » (gérondif). L'impératif se dit « lǝ̂ǝ » : « fais ! ».;;;verbe
+w0204;n lǝǝ ntǝma;ich arbeite;je travaille;14 · Verbes et petites phrases;;;Balanka;M. Malokia Ibrahim;2026-11-20;w0204.webm;;ja;Littéralement : « faire le travail ».;;;verbe
+w0205;n wara;ich will, ich suche;je veux, je cherche;14 · Verbes et petites phrases;;;Balanka;M. Malokia Ibrahim;2026-11-20;w0205.webm;;ja;Comme tous les verbes, il ne change pas selon la personne.;;;verbe
 w0206;akɔre;das;cela;14 · Verbes et petites phrases;;;Balanka;M. Malokia Ibrahim;2026-11-20;w0206.webm;;ja;;;;
 w0207;taa;(Zukunft, vor dem Verb);(futur, devant le verbe);14 · Verbes et petites phrases;;N taa lǝǝ akɔre. – Je vais faire cela.;Balanka;M. Malokia Ibrahim;2026-11-20;w0207.webm;;ja;;;;
 w0208;ma … na;nicht;ne … pas;14 · Verbes et petites phrases;;N ma n tee gʊya nɖɔŋ na. – Je ne vais pas au marché aujourd’hui.;Balanka;M. Malokia Ibrahim;2026-11-20;;;ja;« ma » se place après le pronom, « na » tout à la fin de la phrase, même après une indication de temps.;;;
 w0209;atɩ;wir (betont);nous (forme accentuée);3 · Pronoms;;Atɩ ma Nele … – Nele et moi …;Balanka;M. Malokia Ibrahim;2026-11-20;;;ja;Forme accentuée de « nous », par exemple dans « atɩ ma Nele » (Nele et moi).;;;
-w0210;tane;heißen;s'appeler;14 · Verbes et petites phrases;;n tane … – je m'appelle …;Balanka;M. Bouraima Karim;2026-09-30;w0210.webm;;ja;;;;verbe
-w0211;mu;essen (Stückiges, das man kaut);manger (aliments en morceaux);13 · Manger et boire;;n muwǝ giri – je mange l'igname;Balanka;M. Bouraima Karim;2026-11-12;;;ja;Il existe plusieurs verbes pour « manger ». « muwǝ » semble s'employer pour les aliments en morceaux qu'on doit beaucoup mâcher, comme l'igname.;;;verbe
-w0212;ɖiya;essen (Breiiges);manger (bouillie, pâte);13 · Manger et boire;;n ɖiya ŋŋana – je mange la pâte;Balanka;M. Bouraima Karim;2026-11-12;;;ja;« ɖiya » s'emploie entre autres pour la pâte et le foufou (igname pilée), donc probablement pour les aliments en bouillie.;;;verbe
-w0213;kuru;essen (Kleines, Weiches);manger (petits aliments mous);13 · Manger et boire;;n kura waci – je mange le waci;Balanka;M. Bouraima Karim;2026-11-12;;;ja;« kura » s'emploie par exemple pour le waci, les arachides ou les haricots : des aliments plus petits et plus mous qu'avec « muwǝ ».;;;verbe
-w0214;nyamǝ;trinken;boire;13 · Manger et boire;;n nyamǝ butǝra – je bois de l'eau;Balanka;M. Bouraima Karim;2026-11-12;;;ja;;;;verbe
+w0211;n mu;ich esse (Stückiges, das man kaut);je mange (aliments en morceaux);13 · Manger et boire;;n muwǝ giri – je mange l'igname;Balanka;M. Bouraima Karim;2026-11-12;;;ja;Il existe plusieurs verbes pour « manger ». « muwǝ » semble s'employer pour les aliments en morceaux qu'on doit beaucoup mâcher, comme l'igname.;;;verbe
+w0212;n ɖiya;ich esse (Breiiges);je mange (bouillie, pâte);13 · Manger et boire;;n ɖiya ŋŋana – je mange la pâte;Balanka;M. Bouraima Karim;2026-11-12;;;ja;« ɖiya » s'emploie entre autres pour la pâte et le foufou (igname pilée), donc probablement pour les aliments en bouillie.;;;verbe
+w0213;n kuru;ich esse (Kleines, Weiches);je mange (petits aliments mous);13 · Manger et boire;;n kura waci – je mange le waci;Balanka;M. Bouraima Karim;2026-11-12;;;ja;« kura » s'emploie par exemple pour le waci, les arachides ou les haricots : des aliments plus petits et plus mous qu'avec « muwǝ ».;;;verbe
+w0214;n nyamǝ;ich trinke;je bois;13 · Manger et boire;;n nyamǝ butǝra – je bois de l'eau;Balanka;M. Bouraima Karim;2026-11-12;;;ja;;;;verbe
 w0215;sukuri;die Schule;l'école;16 · L'école;;;Balanka;M. Bouraima Karim;2026-11-12;w0215.webm;;ja;;;;
-w0216;fɩ;kaufen;acheter;14 · Verbes et petites phrases;;n fɩ – j'achète;Balanka;M. Bouraima Karim;2026-11-18;w0216.webm;;ja;;;;verbe
-w0217;labalabaa;lernen;apprendre;14 · Verbes et petites phrases;;n labalabaa – j'apprends;Balanka;M. Bouraima Karim;2026-11-18;w0217.webm;;ja;;;;verbe
-w0218;kira;spielen;jouer;14 · Verbes et petites phrases;;n kira – je joue;Balanka;M. Bouraima Karim;2026-11-18;w0218.webm;;ja;;;;verbe
-w0219;bǝŋǝ;fertig sein, beenden;finir;14 · Verbes et petites phrases;;n bǝŋǝ – j'ai fini;Balanka;M. Bouraima Karim;2026-11-18;w0219.webm;;ja;;;;verbe
+w0216;n fɩ;ich kaufe;j'achète;14 · Verbes et petites phrases;;;Balanka;M. Bouraima Karim;2026-11-18;w0216.webm;;ja;;;;verbe
+w0217;n labalabaa;ich lerne;j'apprends;14 · Verbes et petites phrases;;;Balanka;M. Bouraima Karim;2026-11-18;w0217.webm;;ja;;;;verbe
+w0218;n kira;ich spiele;je joue;14 · Verbes et petites phrases;;;Balanka;M. Bouraima Karim;2026-11-18;w0218.webm;;ja;;;;verbe
+w0219;n bǝŋǝ;ich beende, ich bin fertig;je finis, j'ai fini;14 · Verbes et petites phrases;;;Balanka;M. Bouraima Karim;2026-11-18;w0219.webm;;ja;;;;verbe
 w0220;gusǝ;die Matte;la natte;12 · La maison et la cuisine;;;Balanka;M. Bouraima Karim;2026-11-18;w0220.webm;;ja;;;;
 w0221;utonu;das Feuer;le feu;12 · La maison et la cuisine;;;Balanka;M. Bouraima Karim;2026-11-18;w0221.webm;;ja;;;;
 w0222;kpataku;das Holz;le bois;12 · La maison et la cuisine;;;Balanka;M. Bouraima Karim;2026-11-18;w0222.webm;;ja;;;;
 w0223;n tee ilaalʊ;ich gehe Holz holen;je vais chercher le bois;2 · Questions et phrases utiles;;;Balanka;M. Bouraima Karim;2026-11-18;w0223.webm;;ja;Littéralement : « je vais au bois ».;;;
 w0224;bʊbǝŋ;es ist fertig / es reicht;c'est fini / ça suffit;2 · Questions et phrases utiles;;;Balanka;M. Bouraima Karim;2026-11-18;w0224.webm;;ja;;;;
-w0225;ɖiyǝ;komm!;viens !;19 · Les ordres;;;Balanka;"M. Bouraima Karim; M. Malokia Ibrahim";2026-11-18;w0225.webm;;ja;;;;
+w0225;ɖiyǝ;komm! / kommt!;viens ! / venez !;19 · Les ordres;ɖiyǝ ma !;;Balanka;"M. Bouraima Karim; M. Malokia Ibrahim";2026-11-18;w0225.webm;;ja;;;;
 w0226;aɩ;nein;non;2 · Questions et phrases utiles;;;Balanka;M. Bouraima Karim;2026-11-18;w0226.webm;;ja;Les deux voyelles se prononcent séparément, comme dans « a-ï ».;;;
 w0227;ee;ja;oui;2 · Questions et phrases utiles;;;Balanka;M. Bouraima Karim;2026-11-18;w0227.webm;;ja;;;;
 w0228;bunǝmǝ;einverstanden, okay;d'accord;2 · Questions et phrases utiles;;;Balanka;M. Bouraima Karim;2026-11-18;w0228.webm;;ja;;;;
-w0229;yi;wohnen;habiter;14 · Verbes et petites phrases;;n yi – j'habite;Balanka;;2026-11-20;w0229.webm;;nein;;;;verbe
+w0229;n yi;ich wohne;j'habite;14 · Verbes et petites phrases;;;Balanka;;2026-11-20;w0229.webm;;nein;;;;verbe
 w0230;urɩya;die Mahlzeit / das Essen;le repas / la nourriture;13 · Manger et boire;;;Balanka;M. Bouraima Karim;2026-11-20;;;ja;;;;
 w0231;abɔnukuwa;die Bibliothek;la bibliothèque;16 · L'école;;;Balanka;;2026-11-20;;;nein;Composé de « abɔ » (les livres) et « nukuwa » (le bâtiment).;;;
 w0232;gʊbɔ;das Buch;le livre;16 · L'école;abɔ;;Balanka;M. Malokia Ibrahim;2026-12-07;w0232.webm;;ja;;w0232-pl.webm;;
@@ -237,16 +236,16 @@ w0236;kokole;das Baby;le bébé;15 · Les gens;;;Balanka;;2026-11-20;w0236.webm;
 w0237;usɩmbura;die Frau;la femme;15 · Les gens;;;Balanka;M. Bouraima Karim;2026-11-20;w0237.webm;;ja;;;;
 w0238;usooro;der Mann;l'homme;15 · Les gens;;;Balanka;M. Bouraima Karim;2026-11-20;w0238.webm;;ja;;;;
 w0239;ʊpi;das Kind;l'enfant;15 · Les gens;bopi;;Balanka;"M. Bouraima Karim; M. Malokia Ibrahim";2026-11-18;w0239.webm;;ja;;w0239-pl.webm;;
-w0240;sara;laufen, zu Fuß gehen;marcher;14 · Verbes et petites phrases;;n sara – je marche;Balanka;;2026-11-20;w0240.webm;;nein;;;;verbe
-w0241;sǝ̂;sitzen;être assis(e);14 · Verbes et petites phrases;;n sǝ̂ – je suis assis(e);Balanka;M. Malokia Ibrahim;2026-11-20;w0241.webm;;ja;;;;verbe
+w0240;n sara;ich laufe, ich gehe zu Fuß;je marche;14 · Verbes et petites phrases;;;Balanka;;2026-11-20;w0240.webm;;nein;;;;verbe
+w0241;n sǝ̂;ich sitze;je suis assis(e);14 · Verbes et petites phrases;;;Balanka;M. Malokia Ibrahim;2026-11-20;w0241.webm;;ja;;;;verbe
 w0242;ama naa;ich bin;je suis;3 · Pronoms;;;Balanka;;2026-11-20;;;nein;;;;
 w0243;owo naa;du bist;tu es;3 · Pronoms;;;Balanka;;2026-11-20;;;nein;;;;
 w0244;are naa;er / sie ist;il / elle est;3 · Pronoms;;;Balanka;;2026-11-20;;;nein;;;;
 w0245;atu bibi;wir sind;nous sommes;3 · Pronoms;;;Balanka;;2026-11-20;;;nein;;;;
 w0246;anyi bibi;ihr seid;vous êtes;3 · Pronoms;;;Balanka;;2026-11-20;;;nein;;;;
-w0247;pire;haben;avoir;14 · Verbes et petites phrases;;n pire – j'ai;Balanka;M. Bouraima Karim;2026-11-18;w0247.webm;;ja;;;;verbe
+w0247;n pire;ich habe;j'ai;14 · Verbes et petites phrases;;;Balanka;M. Bouraima Karim;2026-11-18;w0247.webm;;ja;;;;verbe
 w0248;paa;viel, sehr;beaucoup;11 · Divers;;;Balanka;;2026-11-20;;;nein;;;;
-w0249;sǝba;anfangen;commencer;14 · Verbes et petites phrases;;n sǝba – je commence;Balanka;M. Bouraima Karim;2026-11-20;w0249.webm;;ja;;;;verbe
+w0249;n sǝba;ich fange an;je commence;14 · Verbes et petites phrases;;;Balanka;M. Bouraima Karim;2026-11-20;w0249.webm;;ja;;;;verbe
 w0250;kɛkɛ;das Fahrrad;le vélo;11 · Divers;;;Balanka;M. Bouraima Karim;2026-11-20;w0250.webm;;ja;;;;
 w0251;gafala;die Familie;la famille;17 · La famille;;;Balanka;M. Bouraima Karim;2026-11-25;w0251.webm;;ja;;;;
 w0252;bɔɔbaa;der Großvater;le grand-père;17 · La famille;;;Balanka;M. Bouraima Karim;2026-11-25;w0252.webm;;ja;;;;
@@ -258,9 +257,9 @@ w0259;ampala usɩmbura;die kleine Schwester;la petite sœur;17 · La famille;;;B
 w0260;kǝtrǝ;groß;grand(e);11 · Divers;;;Balanka;"M. Bouraima Karim; M. Malokia Ibrahim";2026-11-25;;;ja;;;;
 w0261;ajala;der Kleine;le petit;11 · Divers;;;Balanka;M. Bouraima Karim;2026-11-25;;;ja;;;;
 w0262;takaŋamama;helfen;aider;14 · Verbes et petites phrases;;;Balanka;M. Bouraima Karim;2026-11-25;w0262.webm;;ja;;;;
-w0263;sere;lesen;lire;14 · Verbes et petites phrases;;;Balanka;M. Bouraima Karim;2026-12-02;w0263.webm;;ja;;;;verbe
+w0263;n sere;ich lese;je lis;14 · Verbes et petites phrases;;;Balanka;M. Bouraima Karim;2026-12-02;w0263.webm;;ja;;;;verbe
 w0264;kɔsa;"nicht da sein / fehlen; ohne";"ne pas être là / être absent ; sans";14 · Verbes et petites phrases;;a kɔsa – il n'est pas là;Balanka;M. Bouraima Karim;2026-12-02;w0264.webm;;ja;Placé après un mot, il s'emploie aussi pour dire « sans » : « ɩjaŋɩ kɔsa » (sans piment).;;;
-w0265;muna;schreiben;écrire;14 · Verbes et petites phrases;;;Balanka;M. Bouraima Karim;2026-12-02;w0265.webm;;ja;;;;verbe
+w0265;n muna;ich schreibe;j'écris;14 · Verbes et petites phrases;;;Balanka;M. Bouraima Karim;2026-12-02;w0265.webm;;ja;;;;verbe
 w0266;unatɩ;der Weg;le chemin;18 · La nature et les chemins;;;Balanka;M. Bouraima Karim;2026-12-02;w0266.webm;;ja;;;;
 w0267;ʊpǝlǝ;die Straße;la route;18 · La nature et les chemins;;;Balanka;M. Bouraima Karim;2026-12-02;w0267.webm;;ja;;;;
 w0268;lɔɔri;das Auto;la voiture;18 · La nature et les chemins;;;Balanka;M. Bouraima Karim;2026-12-02;w0268.webm;;ja;;;;
@@ -280,13 +279,9 @@ w0282;mafili ?;wann?;quand ?;2 · Questions et phrases utiles;;mafili ʊ tee awa
 w0283;an kaa tee ?;wer wird gehen?;qui va aller ?;2 · Questions et phrases utiles;;;Balanka;M. Bouraima Karim;2026-12-02;w0283.webm;;ja;;;;
 w0284;an kaa pi ?;wer wird kommen?;qui va venir ?;2 · Questions et phrases utiles;;;Balanka;M. Bouraima Karim;2026-12-02;w0284.webm;;ja;;;;
 w0285;an kaa kaŋama ma ?;wer kann mir helfen?;qui peut m'aider ?;2 · Questions et phrases utiles;;;Balanka;M. Bouraima Karim;2026-12-02;w0285.webm;;ja;;;;
-w0286;ɖiyǝ ma !;kommt!;venez !;19 · Les ordres;;;Balanka;M. Malokia Ibrahim;2026-12-07;w0286.webm;;ja;;;;
-w0287;sǝ̂ atɩn !;setz dich!;assieds-toi !;19 · Les ordres;;;Balanka;M. Malokia Ibrahim;2026-12-07;w0287.webm;;ja;;;;
-w0288;sǝ̂ ma atɩn !;setzt euch!;asseyez-vous !;19 · Les ordres;;;Balanka;M. Malokia Ibrahim;2026-12-07;w0288.webm;;ja;;;;
-w0289;ɖîbǝ !;geh raus!;sors !;19 · Les ordres;;;Balanka;M. Malokia Ibrahim;2026-12-07;w0289.webm;;ja;;;;
-w0290;ɖibǝ ma !;geht raus!;sortez !;19 · Les ordres;;;Balanka;M. Malokia Ibrahim;2026-12-07;w0290.webm;;ja;;;;
-w0291;bʊ lǝǝ galu na !;mach das nicht!;ne fais pas ça !;19 · Les ordres;;;Balanka;M. Malokia Ibrahim;2026-12-07;w0291.webm;;ja;;;;
-w0292;ɩ bʊ lǝ̂ǝ golu na !;macht das nicht!;ne faites pas ça !;19 · Les ordres;;;Balanka;M. Malokia Ibrahim;2026-12-07;w0292.webm;;ja;;;;
+w0287;sǝ̂ atɩn !;setz dich! / setzt euch!;assieds-toi ! / asseyez-vous !;19 · Les ordres;sǝ̂ ma atɩn !;;Balanka;M. Malokia Ibrahim;2026-12-07;w0287.webm;;ja;;;;
+w0289;ɖîbǝ !;geh raus! / geht raus!;sors ! / sortez !;19 · Les ordres;ɖibǝ ma !;;Balanka;M. Malokia Ibrahim;2026-12-07;w0289.webm;;ja;;;;
+w0291;bʊ lǝǝ galu na !;mach das nicht! / macht das nicht!;ne fais pas ça ! / ne faites pas ça !;19 · Les ordres;ɩ bʊ lǝ̂ǝ golu na !;;Balanka;M. Malokia Ibrahim;2026-12-07;w0291.webm;;ja;;;;
 w0293;gʊbɔ gʊ kǝtrǝ;das Buch ist groß;le livre est grand;14 · Verbes et petites phrases;;;Balanka;M. Malokia Ibrahim;2026-12-07;;;ja;;;;
 w0294;abɔ ɩ kǝtrǝ;die Bücher sind groß;les livres sont grands;14 · Verbes et petites phrases;;;Balanka;M. Malokia Ibrahim;2026-12-07;;;ja;;;;
 w0295;ʊpi a jɩba;das Kind ist klein;l'enfant est petit;14 · Verbes et petites phrases;;;Balanka;M. Malokia Ibrahim;2026-12-07;;;ja;On dit aussi « ʊpi ajala ».;;;
@@ -294,7 +289,7 @@ w0296;bopi ba jɩba;die Kinder sind klein;les enfants sont petits;14 · Verbes e
 w0297;gʊyi gʊ kǝtrǝka;ein großer Baum;un grand arbre;14 · Verbes et petites phrases;;;Balanka;M. Malokia Ibrahim;2026-12-07;;;ja;;;;
 w0298;ayi ɩnyɩʊmbɔ ɩ kǝtrǝ;zwei große Bäume;deux grands arbres;14 · Verbes et petites phrases;;;Balanka;M. Malokia Ibrahim;2026-12-07;;;ja;;;;
 w0299;abʊrʊ;der Elefant;l'éléphant;8 · Les animaux;;;Balanka;M. Bouraima Karim;2026-12-03;;;ja;;;;
-w0300;fʊga;waschen;laver;14 · Verbes et petites phrases;;;Balanka;M. Bouraima Karim;2026-12-09;w0300.webm;;ja;;;;verbe
+w0300;n fʊga;ich wasche;je lave;14 · Verbes et petites phrases;;;Balanka;M. Bouraima Karim;2026-12-09;w0300.webm;;ja;;;;verbe
 w0301;gatu;der Fluss;la rivière;18 · La nature et les chemins;;;Balanka;M. Bouraima Karim;2026-12-09;w0301.webm;;ja;;;;
 w0302;n tee atu;ich gehe Wasser holen;je vais chercher de l'eau;2 · Questions et phrases utiles;;;Balanka;M. Bouraima Karim;2026-12-09;w0302.webm;;ja;;;;
 w0303;toko;das Oberteil;le haut (vêtement);20 · Les vêtements;;;Balanka;M. Bouraima Karim;2026-12-09;w0303.webm;;ja;"À l'origine, le toko est un vêtement traditionnel ; aujourd'hui, le mot désigne tous les hauts.";;;
