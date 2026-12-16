@@ -168,6 +168,8 @@
     F.geprueft = ok;
     const hid = h("input", { type: "checkbox", name: "ausgeblendet", checked: e.ausgeblendet === "ja" });
     F.ausgeblendet = hid;
+    const noRec = h("input", { type: "checkbox", name: "ohne_aufnahme", checked: e.ohne_aufnahme === "ja" });
+    F.ohne_aufnahme = noRec;
     const msgs = h("ul", { class: "msgs", "aria-live": "polite" });
 
     const collect = () => {
@@ -224,7 +226,8 @@
         field("datum", "Datum", { type: "date" }),
         h("label", { class: "field" }, "Sprecher (für die Aufnahme)", spk),
         h("label", { class: "row-check wide" }, ok, "Herkunft geprüft (von jemandem aus Balanka bestätigt)"),
-        h("label", { class: "row-check wide" }, hid, "Ausgeblendet – bleibt im Editor, erscheint aber nicht auf der Website")),
+        h("label", { class: "row-check wide" }, hid, "Ausgeblendet – bleibt im Editor, erscheint aber nicht auf der Website"),
+        h("label", { class: "row-check wide" }, noRec, "Absichtlich ohne Aufnahme – zählt beim Aufnehmen als fertig")),
       lessons, h("datalist", { id: "wortarten" }, ["verbe", "nom", "adjectif", "pronom", "expression"].map((w) => h("option", { value: w }))), msgs,
       h("div", { class: "actions" }, btns,
         h("button", { class: "btn", type: "button", onclick: () => { viewList(); } }, "Zurück"),
@@ -352,19 +355,25 @@
           if (navigator.onLine === false) break;
           let res;
           try {
-            res = await fetch(`/admin/api/audio?id=${encodeURIComponent(it.id)}&form=${it.form}`, {
-              method: "POST", body: it.blob, headers: { "Content-Type": it.type }, credentials: "same-origin" });
+            res = it.form === "skip"
+              ? await fetch("/admin/api/save-many", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
+                body: JSON.stringify({ rows: [{ id: it.id, fields: { ohne_aufnahme: it.value } }] }) })
+              : await fetch(`/admin/api/audio?id=${encodeURIComponent(it.id)}&form=${it.form}`, {
+                method: "POST", body: it.blob, headers: { "Content-Type": it.type }, credentials: "same-origin" });
           } catch { break; } // kein Netz: später nochmal
           if (res.status === 401) break; // abgemeldet: nach dem Anmelden weiter
           if (res.ok) {
             const r = await res.json().catch(() => ({}));
+            const cur = await this.get(it.key);
+            if (cur && cur.ts !== it.ts) continue; // inzwischen geändert: neue Fassung bleibt in der Warteschlange
             await this.del(it.key);
             left--;
+            if (it.form === "skip") continue;
             const e = S.data && S.data.entries.find((x) => x.id === it.id);
             if (e && r.audio) e[it.form === "pl" ? "_audio_pl" : "_audio"] = r.audio;
           } else if (res.status >= 400 && res.status < 500) {
             const r = await res.json().catch(() => ({}));
-            toast(`Aufnahme ${it.anii} (${it.form === "pl" ? "Plural" : "Singular"}) abgelehnt: ${r.error || res.status}`, true);
+            toast(`${it.form === "skip" ? "Markierung" : "Aufnahme"} ${it.anii} (${{ sg: "Singular", pl: "Plural", skip: "ohne Aufnahme" }[it.form]}) abgelehnt: ${r.error || res.status}`, true);
             await this.del(it.key);
             left--;
           } else break;
@@ -430,18 +439,38 @@
 
   const REC = { lesson: "", onlyMissing: true, plural: true };
 
-  function recList() {
+  function recList(lesson = REC.lesson) {
     const d = S.data;
     const order = (l) => { const i = d.lessons.indexOf(l); return i < 0 ? 999 : i; };
-    return d.entries.filter((e) => e.ausgeblendet !== "ja" && (!REC.lesson || e.lektion === REC.lesson))
+    return d.entries.filter((e) => e.ausgeblendet !== "ja" && (!lesson || e.lektion === lesson))
       .sort((a, b) => order(a.lektion) - order(b.lektion) || a.id.localeCompare(b.id));
+  }
+
+  // „Absichtlich nicht aufnehmen“: gilt sofort, gespeichert wird über die Warteschlange (auch ohne Netz)
+  async function setSkip(e, on) {
+    const value = on ? "ja" : "";
+    await Queue.add({ key: e.id + "|skip", id: e.id, form: "skip", anii: e.anii, value, ts: Date.now() });
+    e.ohne_aufnahme = value;
+    const cur = S.data.entries.find((x) => x.id === e.id);
+    if (cur) cur.ohne_aufnahme = value;
   }
 
   async function viewRecordSetup() {
     Mic.release();
     const d = S.data;
-    const queued = new Set((await Queue.all().catch(() => [])).map((x) => x.key));
-    const missing = (e) => (!e._audio && !queued.has(e.id + "|sg")) || (REC.plural && e.plural && !e._audio_pl && !queued.has(e.id + "|pl"));
+    const waiting = await Queue.all().catch(() => []);
+    for (const x of waiting) if (x.form === "skip") { const e = d.entries.find((y) => y.id === x.id); if (e) e.ohne_aufnahme = x.value; }
+    const queued = new Set(waiting.map((x) => x.key));
+    const noAudio = (e) => (!e._audio && !queued.has(e.id + "|sg")) || (REC.plural && e.plural && !e._audio_pl && !queued.has(e.id + "|pl"));
+    const missing = (e) => e.ohne_aufnahme !== "ja" && noAudio(e);
+    const start = async (list) => {
+      if (!list.length) { toast("In dieser Auswahl fehlen keine Aufnahmen."); return; }
+      if (!navigator.mediaDevices || !window.MediaRecorder) { toast("Dieser Browser kann nicht aufnehmen. Bitte Chrome oder Firefox auf dem Handy benutzen.", true); return; }
+      try { await Mic.get(); } catch { toast("Kein Zugriff aufs Mikrofon. Bitte im Browser erlauben.", true); return; }
+      viewRecord(list, 0);
+    };
+    const allMissing = () => recList("").filter(missing);
+    const allBtn = h("button", { class: "btn big", type: "button", onclick: () => start(allMissing()) });
     const sel = h("select", null, h("option", { value: "" }, "Alle Lektionen"), d.lessons.map((l) => h("option", { value: l, selected: l === REC.lesson }, l)));
     const only = h("input", { type: "checkbox", checked: REC.onlyMissing });
     const pl = h("input", { type: "checkbox", checked: REC.plural });
@@ -451,14 +480,18 @@
       REC.lesson = sel.value; REC.onlyMissing = only.checked; REC.plural = pl.checked;
       const all = recList();
       const todo = all.filter(missing);
-      count.textContent = `${all.length} Wörter, davon ${todo.length} mit fehlender Aufnahme.`;
+      const skipped = all.filter((e) => e.ohne_aufnahme === "ja" && noAudio(e)).length;
+      count.textContent = `${all.length} Wörter, davon ${todo.length} mit fehlender Aufnahme${skipped ? ` und ${skipped} absichtlich ohne` : ""}.`;
+      const n = allMissing().length;
+      allBtn.textContent = `● Alle fehlenden aufnehmen (${n})`;
+      allBtn.disabled = !n;
       // Fortschritt je Lektion: Anteil der Wörter ohne fehlende Aufnahme (Plural zählt mit, wenn angehakt)
       progress.replaceChildren(...d.lessons.map((l) => {
         const words = d.entries.filter((e) => e.lektion === l && e.ausgeblendet !== "ja");
         if (!words.length) return null;
         const done = words.filter((e) => !missing(e)).length;
         const pct = Math.round((done / words.length) * 100);
-        return h("button", { type: "button", class: "recprog-row" + (l === REC.lesson ? " on" : ""), title: `${done} von ${words.length} Wörtern aufgenommen`,
+        return h("button", { type: "button", class: "recprog-row" + (l === REC.lesson ? " on" : ""), title: `${done} von ${words.length} Wörtern fertig`,
           onclick: () => { sel.value = l; upd(); } },
           h("span", { class: "recprog-name" }, l),
           h("span", { class: "recprog-bar" }, h("span", { style: `width:${pct}%` })),
@@ -476,16 +509,13 @@
         h("label", { class: "row-check" }, only, "Nur Wörter, bei denen noch eine Aufnahme fehlt"),
         h("label", { class: "row-check" }, pl, "Plural auch aufnehmen (wenn eingetragen)"),
         count,
-        h("button", { class: "btn primary big", type: "button", onclick: async () => {
-          const list = REC.onlyMissing ? recList().filter(missing) : recList();
-          if (!list.length) { toast("In dieser Auswahl fehlen keine Aufnahmen."); return; }
-          if (!navigator.mediaDevices || !window.MediaRecorder) { toast("Dieser Browser kann nicht aufnehmen. Bitte Chrome oder Firefox auf dem Handy benutzen.", true); return; }
-          try { await Mic.get(); } catch { toast("Kein Zugriff aufs Mikrofon. Bitte im Browser erlauben.", true); return; }
-          viewRecord(list, 0);
-        } }, "● Starten")),
+        h("div", { class: "row gap" },
+          h("button", { class: "btn primary big", type: "button", onclick: () => start(REC.onlyMissing ? recList().filter(missing) : recList()) }, "● Starten"),
+          allBtn),
+        h("p", { class: "muted small" }, "„Alle fehlenden“ geht durch sämtliche Lektionen, egal welche oben gewählt ist.")),
       h("p", { class: "muted small" }, "Bitte nur mit Einverständnis der Eltern aufnehmen. Namen der Kinder werden nirgends gespeichert oder veröffentlicht."),
       qs,
-      h("h2", null, "Aufgenommen je Lektion"),
+      h("h2", null, "Fertig je Lektion"),
       progress);
     upd();
   }
@@ -496,7 +526,7 @@
       if (el.isConnected) el.dataset.seen = "1";
       else if (el.dataset.seen) { Queue.listeners.delete(show); return; } // Ansicht verlassen
       el.className = "qstat" + (n ? " wait" : "");
-      el.textContent = n ? `${n} Aufnahme${n === 1 ? "" : "n"} warten auf Upload${navigator.onLine === false ? " (kein Netz)" : " …"}` : "✓ Alles hochgeladen";
+      el.textContent = n ? `${n} ${n === 1 ? "Änderung wartet" : "Änderungen warten"} auf Upload${navigator.onLine === false ? " (kein Netz)" : " …"}` : "✓ Alles hochgeladen";
     };
     Queue.listeners.add(show);
     Queue.notify();
@@ -511,6 +541,10 @@
     if (REC.plural && e.plural) forms.push(["pl", "Plural", e.plural]);
     const kept = new Set();
     const next = () => viewRecord(list, i + 1);
+    const skip = async (on) => {
+      try { await setSkip(e, on); } catch { toast("Konnte nicht gespeichert werden.", true); return; }
+      if (on) { toast(`„${e.anii}“ gilt als fertig – ohne Aufnahme.`); next(); } else viewRecord(list, i);
+    };
 
     async function block(form, label, word) {
       const key = e.id + "|" + form;
@@ -571,6 +605,10 @@
         h("div", { class: "muted" }, [e.francais, e.deutsch].filter(Boolean).join(" · ")),
         e.lektion ? h("div", { class: "muted small" }, e.lektion) : null),
       blocks,
+      h("div", { class: "recskip" }, e.ohne_aufnahme === "ja"
+        ? [h("span", { class: "muted" }, "Absichtlich ohne Aufnahme"),
+          h("button", { class: "btn small", type: "button", onclick: () => skip(false) }, "Doch aufnehmen")]
+        : h("button", { class: "btn small", type: "button", onclick: () => skip(true) }, "Absichtlich nicht aufnehmen")),
       h("div", { class: "recnav" },
         h("button", { class: "btn", type: "button", disabled: i === 0, onclick: () => viewRecord(list, i - 1) }, "← Zurück"),
         h("button", { class: "btn primary", type: "button", onclick: next }, i + 1 < list.length ? "Weiter →" : "Fertig")));

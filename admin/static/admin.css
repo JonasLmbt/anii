@@ -103,3 +103,4 @@ main.wrap:has(.grid-table) { max-width: 1400px; }
 .recprog-pct { text-align: right; font-variant-numeric: tabular-nums; }
 .list li.is-hidden .a, .list li.is-hidden .f { opacity: .5; text-decoration: line-through; }
 .hidden-tag { font-size: .75rem; padding: .05rem .45rem; border-radius: 99px; background: var(--warn-soft); color: var(--ink); }
+.recskip { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: center; border-top: 1px solid var(--line); padding: .8rem 0; }

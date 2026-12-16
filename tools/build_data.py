@@ -26,8 +26,9 @@ CSV_FILE = DATA / "vokabeln.csv"
 AUDIO_DIR = DATA / "audio"
 
 COLUMNS = ["id", "anii", "deutsch", "francais", "lektion", "plural", "beispiel", "dialekt",
-           "quelle", "datum", "audio", "sprecher", "audio_plural", "sprecher_plural", "geprueft", "notiz", "wortart", "ausgeblendet"]
-OPTIONAL_COLUMNS = {"id", "sprecher", "deutsch", "francais", "audio_plural", "sprecher_plural", "wortart", "ausgeblendet"}  # neuere Spalten; eine Übersetzungsspalte reicht
+           "quelle", "datum", "audio", "sprecher", "audio_plural", "sprecher_plural", "geprueft", "notiz", "wortart", "ausgeblendet", "ohne_aufnahme"]
+INTERNAL_COLUMNS = {"ausgeblendet", "ohne_aufnahme"}  # nur für den Editor, nicht in den Downloads
+OPTIONAL_COLUMNS = {"id", "sprecher", "deutsch", "francais", "audio_plural", "sprecher_plural", "wortart", "ausgeblendet", "ohne_aufnahme"}  # neuere Spalten; eine Übersetzungsspalte reicht
 ANII_FIELDS = {"anii", "plural"}  # reiner Anii-Text (Beispielsätze können Übersetzungen enthalten)
 AUDIO_EXT = (".mp3", ".ogg", ".opus", ".m4a", ".webm", ".wav")
 ID_RE = re.compile(r"^w\d{4,}$")
@@ -210,7 +211,9 @@ def validate(header, rows, report, fix=False):
             report.warn(where, f"„geprueft“ = „{e['geprueft']}“, erwartet ja oder nein")
             e["geprueft"] = "nein"
         # ausgeblendet = ja: bleibt in der Tabelle, erscheint aber nicht auf der Website
-        e["ausgeblendet"] = "ja" if anii.lower(e["ausgeblendet"]) in ("ja", "oui", "yes", "x", "1") else ""
+        # ohne_aufnahme = ja: wird absichtlich nicht eingesprochen, zählt im Editor als fertig
+        for col in INTERNAL_COLUMNS:
+            e[col] = "ja" if anii.lower(e[col]) in ("ja", "oui", "yes", "x", "1") else ""
 
         if e["datum"] and not re.match(r"^\d{4}(-\d{2}(-\d{2})?)?$", e["datum"]):
             report.warn(where, f"Datum „{e['datum']}“ bitte als JJJJ-MM-TT, JJJJ-MM oder JJJJ")
@@ -386,9 +389,10 @@ def build(entries, speakers, alphabet_rows, report, out):
     # Downloads: normalisierte CSV, vollständiges JSON, Anki-Deck
     dl = out / "telechargement"
     dl.mkdir(parents=True, exist_ok=True)
-    full = [{c: e[c] for c in COLUMNS} for e in sorted(entries, key=lambda x: anii.sort_key(x["anii"]))]
+    public = [c for c in COLUMNS if c not in INTERNAL_COLUMNS]
+    full = [{c: e[c] for c in public} for e in sorted(entries, key=lambda x: anii.sort_key(x["anii"]))]
     buf = io.StringIO(newline="")
-    w = csv.DictWriter(buf, fieldnames=COLUMNS, delimiter=";", lineterminator="\n")
+    w = csv.DictWriter(buf, fieldnames=public, delimiter=";", lineterminator="\n")
     w.writeheader()
     w.writerows(full)
     (dl / "anii-vokabeln.csv").write_text("﻿" + buf.getvalue(), encoding="utf-8", newline="")
